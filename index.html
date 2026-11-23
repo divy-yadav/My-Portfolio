@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a60721">
+  <meta name="description" content="Divy Yadav — professionally curious.">
+  <title>Divy Yadav</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","opentype.js":"https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.module.js"}}
+  </script>
+  <style>
+    @font-face{font-family:Lastoria;src:url("assets/fonts/LastoriaBoldRegular.otf") format("opentype");font-display:swap}
+    @font-face{font-family:Bebas;src:url("assets/fonts/bebas-neue-latin.woff2") format("woff2");font-display:swap}
+    :root{--red:#a60721;--white:#fff;--u:min(calc(100vw / 1440),calc(100vh / 825));--stage-h:100vh;--line:0;--dom:0;color-scheme:dark}
+    *{box-sizing:border-box}
+    html,body{margin:0;min-width:320px;background:var(--red);color:var(--white);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:hidden}
+    body{min-height:100vh}
+    a{color:inherit;text-decoration:none}
+    .signature-loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:#000}
+    .signature-flight{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:101;width:min(620px,86vw);line-height:0;will-change:transform}
+    .signature-flight svg,.logo svg{display:block;width:100%;height:auto;overflow:visible}
+    .signature-flight .signature-fill{fill:#fff}
+    .logo .signature-fill{fill:#fff;opacity:1!important}
+    .logo .signature-stroke{display:none}
+    .signature-flight .signature-draw,.logo .signature-draw{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+    .signature-flight .signature-draw{stroke:#fff}
+    .logo{width:145px;display:block;line-height:0;white-space:nowrap}
+    .portfolio-shell{visibility:hidden;opacity:0}
+    .helix{position:relative;z-index:3;width:100%;height:var(--helix-length,600vh);overflow:visible;background:transparent}
+    .stage{position:relative;width:100%;height:var(--stage-h);overflow:hidden;background:transparent}
+    .view{position:absolute;inset:0;width:100%;height:100vh;z-index:2;pointer-events:none;overflow:hidden;background:var(--red)}
+    .nav{position:absolute;top:15px;left:20px;right:20px;z-index:5;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none;text-transform:uppercase}
+    .nav{opacity:0}
+    .nav>*{pointer-events:auto}
+    .nav-links{position:absolute;top:4px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:15px;white-space:nowrap;font-size:15px;font-weight:500;letter-spacing:-.01em}
+    .nav-links a,.talk{transition:opacity .25s ease}
+    .nav-links a:hover,.talk:hover{opacity:.55}
+    .nav-links .slash{opacity:.9}
+    .talk{margin-top:4px;font-size:15px;font-weight:600;letter-spacing:.12em;white-space:nowrap}
+    .frame{position:absolute;left:50%;top:50%;width:calc(1440 * var(--u));height:calc(825 * var(--u));transform:translate(-50%,-50%);z-index:3;pointer-events:none}
+    .line-top,.line-bottom{will-change:transform}
+    .hero-line-top{position:absolute;left:calc(238 * var(--u));top:calc(211 * var(--u));display:flex;align-items:flex-start;gap:calc(36 * var(--u));z-index:3}
+    .hero-headline{position:relative;margin:0;color:#fff;font:400 calc(276 * var(--u))/0.78 Bebas,Impact,sans-serif;letter-spacing:.012em;white-space:nowrap}
+    .hero-portrait{display:block;width:calc(172 * var(--u));height:calc(210 * var(--u));object-fit:cover;object-position:center 22%;overflow:hidden;will-change:clip-path;user-select:none;-webkit-user-drag:none}
+    .hero-line-bottom{position:absolute;left:0;right:0;top:calc(440 * var(--u));z-index:3;height:calc(225 * var(--u))}
+    .hero-name{position:absolute;left:calc(666 * var(--u));top:0;margin:0;color:#fff;font:400 calc(284 * var(--u))/.78 Bebas,Impact,sans-serif;letter-spacing:.018em;white-space:nowrap}
+    .hero-tagline{position:absolute;left:calc(238 * var(--u));top:calc(132 * var(--u));margin:0;color:#fff;font:600 calc(20 * var(--u))/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.055em;white-space:nowrap}
+    .hero-foot{position:absolute;left:22px;right:22px;bottom:21px;z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:30px;pointer-events:none}
+    .hero-bio{max-width:390px;margin:0;color:#fff;font:400 italic 16px/1.42 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:normal}
+    .scroll-cue{margin:0 0 2px;color:#fff;font:600 15px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:uppercase;white-space:nowrap}
+    .hero-ch{display:inline-block;will-change:transform,opacity,filter}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .gl{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:block;pointer-events:auto;outline:none}
+    .about-section{position:relative;isolation:isolate;min-height:100svh;overflow:hidden;padding:115px max(28px,calc((100vw - 1240px)/2));background:#000;color:#fff}
+    .about-code-canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+    .about-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(42px,8vw,120px);align-items:center;min-height:calc(100svh - 230px);padding:clamp(72px,10vh,130px) 0 38px}
+    .about-introduction h2{margin:0 0 28px;color:#fff;font:400 clamp(74px,10vw,138px)/.78 Bebas,Impact,sans-serif;letter-spacing:.015em}
+    .about-biography{max-width:54ch;margin:0;color:#f2f2f2;font:400 clamp(16px,1.35vw,19px)/1.72 "DM Sans",Arial,sans-serif}
+    .about-thought{max-width:560px}
+    .thought-label{margin:0 0 26px;color:#ffffffa6;font:400 10px/1.4 "DM Mono",monospace;letter-spacing:.14em}
+    .about-thought blockquote{margin:0;color:#fff}
+    .about-thought blockquote p{margin:0 0 22px;font:400 clamp(24px,3vw,42px)/1.2 "DM Sans",Arial,sans-serif;letter-spacing:-.045em}
+    .about-thought blockquote strong{font-weight:700}
+    .about-thought cite{display:block;margin-top:32px;color:#ffffffbd;font:400 14px/1.4 "DM Sans",Arial,sans-serif;font-style:normal}
+    .contact-section{position:relative;min-height:570px;padding:100px max(28px,calc((100vw - 1240px)/2)) 95px;background:#fff;color:#111}
+    .contact-content{padding:70px 0 60px;text-align:center}
+    .contact-script{display:block;margin-bottom:10px;color:#26272c;font:400 clamp(36px,4vw,54px)/1.15 Lastoria,"Brush Script MT",cursive;transform:rotate(-3deg)}
+    .contact-content h2{margin:0;color:#121317;font:650 clamp(70px,10vw,130px)/.89 "DM Sans",Arial,sans-serif;letter-spacing:-.08em}
+    .contact-content h2 em{display:inline-block;margin-top:8px;color:#3b82f6;font-family:Lastoria,"Brush Script MT",cursive;font-size:.72em;font-weight:400;font-style:normal;letter-spacing:-.05em;line-height:1.05}
+    .contact-button{display:inline-flex;align-items:center;gap:46px;margin-top:32px;padding:15px 20px;border-radius:999px;color:#fff;background:#15171b;font:10px "DM Mono",monospace;letter-spacing:.1em;transition:background .25s,transform .25s}
+    .contact-button:hover{background:#3b82f6;transform:translateY(-3px)}
+    .contact-button span{font-size:17px}
+    .site-footer{position:absolute;left:max(28px,calc((100vw - 1240px)/2));right:max(28px,calc((100vw - 1240px)/2));bottom:24px;display:flex;justify-content:space-between;color:#81858d;font:9px "DM Mono",monospace;letter-spacing:.06em}
+    @media(max-width:767px){
+      :root{--u:calc(100vw / 800)}
+      .nav-links{display:none}
+      .nav{top:15px;left:14px;right:14px}
+      .talk{font-size:13px}
+      .frame{width:100vw;height:100svh;top:38%;transform:translate(-50%,-38%)}
+      .hero-line-top{left:7vw;top:25vh;gap:2vw}
+      .hero-headline{font-size:clamp(88px,18vw,144px)}
+      .hero-portrait{width:19vw;height:24vw;max-height:180px}
+      .hero-line-bottom{top:calc(25vh + 22vw);height:34vw}
+      .hero-name{left:38vw;top:0;font-size:clamp(128px,27vw,216px)}
+      .hero-tagline{left:7vw;top:22vw;font-size:clamp(12px,2.5vw,18px)}
+      .hero-foot{left:16px;right:16px;bottom:20px;gap:16px}
+      .hero-bio{max-width:62vw;font-size:10px}
+      .scroll-cue{font-size:10px}
+      .nav-links{display:none}
+      .about-section{padding:78px 22px}
+      .about-layout{grid-template-columns:1fr;gap:52px;min-height:calc(100svh - 156px);padding:62px 0 20px}
+      .about-introduction h2{font-size:clamp(72px,19vw,112px);margin-bottom:22px}
+      .about-biography{font-size:16px;line-height:1.65}
+      .thought-label{font-size:9px;margin-bottom:20px}
+      .about-thought blockquote p{font-size:clamp(24px,6vw,34px);margin-bottom:16px}
+      .contact-section{min-height:550px;padding:78px 22px 86px}
+      .contact-content{padding:78px 0 50px}
+      .contact-content h2{font-size:clamp(64px,16vw,100px)}
+      .contact-content h2 em{font-size:.74em}
+      .site-footer{left:22px;right:22px;font-size:8px}
+    }
+    @media(prefers-reduced-motion:reduce){.nav{opacity:1;transform:none!important}}
+  </style>
+</head>
+<body>
+  <div class="signature-loader" id="signature-loader" aria-label="Writing Divy Yadav's signature">
+    <div class="signature-flight" id="signature-flight" aria-hidden="true">
+      <svg id="signature-svg" role="img" aria-label="Divy Yadav"></svg>
+    </div>
+  </div>
+  <main class="portfolio-shell" id="top">
+    <section class="helix" id="work" aria-label="Selected work">
+      <div class="stage">
+        <div class="view" id="introduction">
+          <nav class="nav" aria-label="Main navigation">
+            <a class="logo" id="nav-signature" href="#top" aria-label="Divy Yadav"></a>
+            <div class="nav-links">
+              <a href="#top">HOME</a><span class="slash">/</span>
+              <a href="#about">ABOUT</a><span class="slash">/</span>
+              <a href="#work">WORK</a><span class="slash">/</span>
+              <a href="#contact">CONTACT</a>
+            </div>
+            <a class="talk" href="#contact">LET'S TALK</a>
+          </nav>
+          <div class="frame" aria-label="Divy Yadav introduction">
+            <div class="hero-line-top line-top">
+              <h1 class="hero-headline" aria-label="HEY, I'M"><span class="letters">HEY, I'M</span></h1>
+              <img class="hero-portrait" src="assets/img/portrait.JPG" alt="Divy Yadav on stage holding a flag" draggable="false">
+            </div>
+            <div class="hero-line-bottom line-bottom">
+              <p class="hero-tagline">[professionally curious]</p>
+              <h1 class="hero-name" aria-label="DIVY"><span class="letters">DIVY</span></h1>
+            </div>
+          </div>
+          <canvas class="gl" aria-label="Project helix and scroll animation"></canvas>
+          <div class="hero-foot foot">
+            <p class="hero-bio">Too many interests, too many ideas, and somehow still finding time to build things.</p>
+            <p class="scroll-cue">Scroll Down</p>
+          </div>
+          <div class="sr-only">Divy Yadav — professionally curious</div>
+        </div>
+      </div>
+    </section>
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <canvas class="about-code-canvas" aria-hidden="true"></canvas>
+      <div class="about-layout">
+        <div class="about-introduction">
+          <h2 id="about-title">About<br>Me.</h2>
+          <p class="about-biography">I'm Divy Yadav, a developer, designer, writer and creator with an endless curiosity for the world around me. I love building things, exploring ideas and expressing myself through technology, art and storytelling. From writing poetry and developing digital products to leading teams and capturing little moments, I've always found myself drawn to more than just one thing.</p>
+        </div>
+        <aside class="about-thought">
+          <p class="thought-label">A THOUGHT I KEEP COMING BACK TO</p>
+          <blockquote>
+            <p>I don't want to spend my life becoming just one thing.</p>
+            <p>There is too much to learn, too much to create, and too much of the world left to discover.</p>
+            <p><strong>Not there yet. Becoming.</strong></p>
+          </blockquote>
+          <cite>— Divy Yadav</cite>
+        </aside>
+      </div>
+    </section>
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="contact-content">
+        <span class="contact-script">Have a thought?</span>
+        <h2 id="contact-title">Let's make<br><em>something.</em></h2>
+        <a class="contact-button" href="mailto:">SAY HELLO <span aria-hidden="true">↗</span></a>
+      </div>
+      <footer class="site-footer"><span>Divy Yadav</span><a href="#top">BACK TO TOP ↑</a></footer>
+    </section>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script type="module">
+    import * as THREE from "three";
+    import opentype from "opentype.js";
+
+    const PROJECTS = [
+      {src:"assets/img/spiral/1.png", title:"", alt:"Project image 1"},
+      {src:"assets/img/spiral/2.png", title:"", alt:"Project image 2"},
+      {src:"assets/img/spiral/3.png", title:"", alt:"Project image 3"},
+      {src:"assets/img/spiral/4.png", title:"", alt:"Project image 4"},
+      {src:"assets/img/spiral/5.png", title:"", alt:"Project image 5"},
+      {src:"assets/img/spiral/6.png", title:"", alt:"Project image 6"},
+      {src:"assets/img/spiral/7.png", title:"", alt:"Project image 7"},
+      {src:"assets/img/spiral/8.png", title:"", alt:"Project image 8"},
+      {src:"assets/img/spiral/9.png", title:"", alt:"Project image 9"},
+      {src:"assets/img/spiral/10.png", title:"", alt:"Project image 10"},
+      {src:"assets/img/spiral/11.png", title:"", alt:"Project image 11"},
+      {src:"assets/img/spiral/12.png", title:"", alt:"Project image 12"}
+    ];
+    const RED = "#a60721";
+    // The helix finishes at two-thirds; the last screen is the scroll-led About handoff.
+    const PIN_VH = (w) => w < 768 ? 2.5 : 3;
+    const R = 12, TURNS = 2;
+    const PITCH = 28 / (2 * Math.PI * TURNS);
+    const BUMP_AT = 2 * Math.PI;
+    const SEG = Math.sqrt(R * R + PITCH * PITCH);
+    const LEN = 2 * Math.PI * TURNS * SEG;
+    const CARD_W = 5.8, CARD_H = (568 / 812) * CARD_W, SPACING = 6.2;
+    const RIBBON_END = 400 / 600;
+    const EXTRA = (PROJECTS.length - 9) * SPACING;
+    const progress = {value:0};
+    const helixEl = document.querySelector(".helix");
+    const stage = document.querySelector(".stage");
+    const canvas = document.querySelector("canvas.gl");
+    const clamp = (min, max, x) => Math.max(min, Math.min(max, x));
+
+    async function playSignatureIntro(){
+      const loader=document.querySelector("#signature-loader");
+      const flight=document.querySelector("#signature-flight");
+      const svg=document.querySelector("#signature-svg");
+      const logo=document.querySelector("#nav-signature");
+      const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let font;
+      for(const path of ["/LastoriaBoldRegular.otf","assets/fonts/LastoriaBoldRegular.otf"]){
+        try{font=await opentype.load(path);break}catch{}
+      }
+      if(font){
+        const size=64, scale=size/font.unitsPerEm, glyphs=[..."Divy Yadav"];
+        let cursor=0;const paths=[];
+        for(const char of glyphs){
+          const glyph=font.charToGlyph(char);
+          const path=glyph.getPath(cursor,72,size);
+          if(char!==" ")paths.push({d:path.toPathData(3),x:cursor});
+          cursor+=(glyph.advanceWidth||font.unitsPerEm)*scale;
+        }
+        const width=cursor+12;
+        svg.setAttribute("viewBox",`0 0 ${width} 118`);
+        svg.innerHTML=paths.map(({d},i)=>`<path class="signature-stroke" data-index="${i}" d="${d}" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path class="signature-fill" data-fill="${i}" d="${d}" opacity="0"/>`).join("");
+        svg.querySelectorAll(".signature-stroke").forEach(path=>{
+          const length=path.getTotalLength();path.style.strokeDasharray=String(length);path.style.strokeDashoffset=String(length);
+        });
+        const strokes=[...svg.querySelectorAll(".signature-stroke")];
+        if(reduced){gsap.set(strokes,{strokeDashoffset:0});gsap.set(svg.querySelectorAll(".signature-fill"),{opacity:1})}
+        else gsap.to(strokes,{strokeDashoffset:0,duration:1.42,stagger:.07,ease:"power1.inOut",onComplete:()=>gsap.to(svg.querySelectorAll(".signature-fill"),{opacity:1,duration:.16,stagger:.035})});
+      }else{
+        svg.setAttribute("viewBox","0 0 560 118");
+        svg.innerHTML='<text x="0" y="82" fill="#fff" font-family="Lastoria, cursive" font-size="72">Divy Yadav</text>';
+        if(reduced)gsap.set(svg,{clipPath:"inset(0)"});
+        else gsap.fromTo(svg,{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:2,ease:"power1.inOut"});
+      }
+      if(reduced){
+        logo.appendChild(svg);flight.remove();loader.remove();
+        const shell=document.querySelector(".portfolio-shell");shell.style.visibility="visible";shell.style.opacity="1";return;
+      }
+      await new Promise(resolve=>setTimeout(resolve,2000));
+      gsap.to(flight,{scale:1.16,duration:2,ease:"power2.inOut"});
+      await new Promise(resolve=>setTimeout(resolve,2050));
+      const from=flight.getBoundingClientRect(),to=logo.getBoundingClientRect();
+      const travel=document.createElement("div");
+      travel.className="signature-flight";travel.style.left=`${from.left}px`;travel.style.top=`${from.top}px`;travel.style.width=`${from.width}px`;travel.style.transform="none";
+      document.body.appendChild(travel);travel.appendChild(svg);flight.remove();logo.innerHTML="";
+      svg.style.width="100%";svg.style.height="auto";
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        travel.style.transition="left 1.2s cubic-bezier(.22,1,.36,1),top 1.2s cubic-bezier(.22,1,.36,1),width 1.2s cubic-bezier(.22,1,.36,1)";
+        travel.style.left=`${to.left}px`;travel.style.top=`${to.top}px`;travel.style.width=`${to.width}px`;
+      }));
+      await new Promise(resolve=>setTimeout(resolve,1250));
+      svg.querySelectorAll(".signature-stroke").forEach(path=>{path.style.strokeDashoffset="0";path.style.opacity="0"});
+      svg.querySelectorAll(".signature-fill").forEach(path=>{path.style.opacity="1";path.style.fill="#fff"});
+      logo.appendChild(svg);travel.remove();loader.remove();
+      gsap.to(".portfolio-shell",{autoAlpha:1,duration:.35,ease:"power1.out"});
+    }
+
+    const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true, powerPreference:"high-performance"});
+    renderer.setClearAlpha(0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    const scene = new THREE.Scene();
+    const fovFor = (w) => w < 768 ? 58 : w < 1200 ? 54 : 52;
+    const distFor = (w) => w < 768 ? 28 : w < 1200 ? 24 : 22;
+    let cameraDistance = distFor(innerWidth);
+    const camera = new THREE.PerspectiveCamera(fovFor(innerWidth), innerWidth/innerHeight, .1, 160);
+    camera.position.set(0,0,cameraDistance);
+    camera.lookAt(0,0,0);
+
+    function makeTexture(project) {
+      const w=1024, h=716;
+      const texCanvas=document.createElement("canvas"); texCanvas.width=w; texCanvas.height=h;
+      const ctx=texCanvas.getContext("2d",{alpha:false}); ctx.fillStyle=RED; ctx.fillRect(0,0,w,h);
+      const texture=new THREE.CanvasTexture(texCanvas);
+      texture.colorSpace=THREE.SRGBColorSpace; texture.minFilter=THREE.LinearFilter; texture.magFilter=THREE.LinearFilter; texture.generateMipmaps=false; texture.anisotropy=4;
+      const image=new Image(); image.decoding="async";
+      image.onload=()=>{
+        const aspect=w/h, sourceAspect=image.naturalWidth/image.naturalHeight;
+        let sx=0,sy=0,sw=image.naturalWidth,sh=image.naturalHeight;
+        if(sourceAspect>aspect){sw=image.naturalHeight*aspect;sx=(image.naturalWidth-sw)/2}else{sh=image.naturalWidth/aspect;sy=(image.naturalHeight-sh)/2}
+        ctx.fillStyle=RED;ctx.fillRect(0,0,w,h);ctx.drawImage(image,sx,sy,sw,sh,0,0,w,h);texture.needsUpdate=true;
+      };
+      image.onerror=()=>console.warn("Could not load project image:",project.src);
+      image.src=project.src;
+      return texture;
+    }
+    const textures=PROJECTS.map(makeTexture);
+
+    const ribbonMaterial = (texture) => new THREE.ShaderMaterial({
+      uniforms:{uMap:{value:texture},uOpacity:{value:0}},transparent:true,depthWrite:false,side:THREE.DoubleSide,
+      vertexShader:`varying vec2 vUv; varying float vFacing; void main(){ vUv=uv; vec3 world=(modelMatrix*vec4(position,1.0)).xyz; vec3 n=normalize(vec3(world.x,0.0,world.z)); vec3 toCam=normalize(cameraPosition-world); vFacing=dot(n,toCam); gl_Position=projectionMatrix*viewMatrix*vec4(world,1.0); }`,
+      fragmentShader:`
+        uniform sampler2D uMap;
+        uniform float uOpacity;
+        varying vec2 vUv;
+        varying float vFacing;
+        void main(){
+          if(uOpacity<=0.001) discard;
+          vec2 uv=vFacing>=0.0?vUv:vec2(1.0-vUv.x,vUv.y);
+          vec4 tex=texture2D(uMap,uv);
+          gl_FragColor=vec4(tex.rgb,tex.a*uOpacity);
+          #include <colorspace_fragment>
+        }
+      `
+    });
+    const curveCardGeometry = () => {
+      const geo=new THREE.PlaneGeometry(1,1,116,1);
+      const uv=geo.attributes.uv;
+      for(let i=0;i<uv.count;i++){const row=Math.round(uv.getY(i));const t=uv.getX(i);uv.setXY(i,1-t,row)}
+      uv.needsUpdate=true;return geo;
+    };
+    const ribbons=PROJECTS.map((project,index)=>{
+      const geometry=curveCardGeometry();
+      const mesh=new THREE.Mesh(geometry,ribbonMaterial(textures[index]));
+      mesh.frustumCulled=false;mesh.visible=false;mesh.userData={index,hover:1,targetHover:1};scene.add(mesh);return mesh;
+    });
+
+    const helixY=(a)=>{const t=(a-BUMP_AT)/2;return -16+a*PITCH-2.5*Math.exp(-t*t)};
+    const dY=(a)=>{const t=(a-BUMP_AT)/2;return (-2*t*2.5*Math.exp(-t*t))/2};
+    const curvePoint=(a)=>new THREE.Vector3(R*Math.cos(a),helixY(a),R*Math.sin(a));
+    function curveFrame(a){
+      const T=new THREE.Vector3(-R*Math.sin(a),PITCH-dY(a),R*Math.cos(a)).normalize();
+      const N=new THREE.Vector3(T.y*Math.sin(a),T.z*Math.cos(a)-T.x*Math.sin(a),-T.y*Math.cos(a)).normalize();
+      N.y+=.6;N.normalize();return {T,N};
+    }
+    function updateRibbon(mesh,index,lead,r,dt){
+      const pos=lead+SPACING*index;
+      const mat=mesh.material; mesh.visible = r<1 && pos>0 && pos<LEN;
+      if(!mesh.visible){mat.uniforms.uOpacity.value=0;return}
+      const centerS=pos+CARD_W/2, centerA=centerS/SEG, center=curvePoint(centerA);
+      mesh.position.copy(center);
+      const scale=mesh.userData.hover;
+      mesh.scale.setScalar(scale);
+      const attr=mesh.geometry.attributes.position; const segs=116;
+      for(let row=0;row<2;row++) for(let k=0;k<=segs;k++){
+        const t=k/segs, s=pos+t*CARD_W, a=s/SEG, point=curvePoint(a), {N}=curveFrame(a);
+        const side=(row===0?.5:-.5)*CARD_H;
+        point.addScaledVector(N,side).sub(center);
+        const offset=(row*(segs+1)+k)*3;
+        attr.array[offset]=point.x;attr.array[offset+1]=point.y;attr.array[offset+2]=point.z;
+      }
+      attr.needsUpdate=true;
+      mat.uniforms.uOpacity.value=mesh.visible ? 0.8 : 0;
+    }
+
+    const raycaster=new THREE.Raycaster(); const pointer=new THREE.Vector2(-2,-2); let hovered=null;
+    const setPointer=(event)=>{const rect=canvas.getBoundingClientRect();pointer.x=((event.clientX-rect.left)/rect.width)*2-1;pointer.y=-((event.clientY-rect.top)/rect.height)*2+1};
+    canvas.addEventListener("pointermove",setPointer,{passive:true});
+    canvas.addEventListener("pointerleave",()=>{pointer.set(-2,-2);document.body.style.cursor=""});
+
+    let pinLength=0;
+    let trackLength=0;
+    function layout(){
+      trackLength=innerHeight*PIN_VH(innerWidth);
+      pinLength=trackLength;
+      helixEl.style.height=`${pinLength}px`;
+      stage.style.setProperty("--stage-h",`${innerHeight}px`);
+      stage.style.height=`${innerHeight}px`;
+      resizeRenderer();
+    }
+    function resizeRenderer(){
+      const w=innerWidth,h=innerHeight;cameraDistance=distFor(w);camera.fov=fovFor(w);camera.aspect=w/h;camera.position.set(0,0,cameraDistance);camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(w,h,false);
+    }
+
+    function createTriggers(){
+      if(!window.gsap||!window.ScrollTrigger){console.error("GSAP / ScrollTrigger failed to load.");return}
+      gsap.registerPlugin(ScrollTrigger);
+      const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if(reduced){
+        gsap.set(".nav,.foot",{clearProps:"all",opacity:1,y:0});
+        helixEl.style.height=`${innerHeight}px`;stage.style.height=`${innerHeight}px`;stage.style.setProperty("--stage-h",`${innerHeight}px`);stage.style.overflow="hidden";return;
+      }
+      const partLen=()=>trackLength*.45+innerHeight*.5;
+      gsap.timeline({scrollTrigger:{trigger:helixEl,start:"top top",end:()=>`+=${partLen()}`,scrub:.6,invalidateOnRefresh:true}})
+        .to(".line-top",{x:()=>innerWidth,ease:"none"},0)
+        .to(".line-bottom",{x:()=>-innerWidth,ease:"none"},0)
+        .to(".scroll-cue",{opacity:0,duration:.15,ease:"none"},0)
+        .to(".hero-bio",{opacity:0,y:24,duration:.3,ease:"none"},0);
+      let pinTrigger;
+      gsap.timeline({scrollTrigger:{trigger:helixEl,start:"top top",end:()=>`+=${pinLength}`,scrub:.6,invalidateOnRefresh:true}})
+        .to(".view",{yPercent:-100,duration:1-RIBBON_END,ease:"none"},RIBBON_END);
+      pinTrigger=ScrollTrigger.create({
+        trigger:helixEl,start:"top top",end:()=>"+="+pinLength,pin:stage,pinSpacing:false,anticipatePin:1,invalidateOnRefresh:true,
+        onUpdate:st=>{progress.value=st.progress},
+        onLeave:()=>{requestAnimationFrame(()=>{if(pinTrigger&&!pinTrigger.isActive)gsap.set(stage,{clearProps:"transform"})})},
+        onEnterBack:()=>{stage.style.overflow="hidden"},
+        onRefresh:()=>{stage.style.overflow="hidden"}
+      });
+      gsap.fromTo(".about-introduction,.about-thought",{y:72},{y:0,ease:"none",scrollTrigger:{trigger:".about-section",start:"top bottom",end:"top top",scrub:.65}});
+      gsap.fromTo(".contact-content",{y:36,autoAlpha:0},{y:0,autoAlpha:1,duration:.9,ease:"power3.out",scrollTrigger:{trigger:".contact-section",start:"top 75%",once:true}});
+      window.__scrollTrigger=pinTrigger;
+    }
+
+    function initAboutCode(){
+      const section=document.querySelector(".about-section"),canvas=document.querySelector(".about-code-canvas"),ctx=canvas.getContext("2d");
+      if(!ctx)return;
+      const pointer={x:-1000,y:-1000,active:false};
+      const rows=[
+        "const curiosity = keepLooking();","function makeSomething(real) {","  return ideas.map((idea) => create(idea));","// a little more to learn, always","const worlds = [design, code, story];","if (it feels impossible) keep going;","class Becoming extends Everything {","  build(); write(); explore();","export default unfinished;"
+      ];
+      function draw(){
+        const rect=section.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5),w=rect.width,h=rect.height;
+        if(!w||!h)return;
+        if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+"px";canvas.style.height=h+"px"}
+        ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.font="12px 'DM Mono', monospace";ctx.textBaseline="top";
+        const line=34,cols=Math.ceil(w/420);
+        for(let y=28,row=0;y<h;y+=line,row++)for(let col=0;col<cols;col++){
+          const x=24+col*420+((row%3)*13),text=rows[(row+col*2)%rows.length];
+          let alpha=.105;
+          if(pointer.active){const dx=x+150-pointer.x,dy=y+7-pointer.y,dist=Math.hypot(dx,dy);alpha=Math.max(alpha,.28*Math.max(0,1-dist/230))}
+          ctx.fillStyle=`rgba(190,205,255,${alpha})`;ctx.fillText(text,x,y);
+        }
+      }
+      section.addEventListener("pointermove",event=>{const r=section.getBoundingClientRect();pointer.x=event.clientX-r.left;pointer.y=event.clientY-r.top;pointer.active=true;draw()},{passive:true});
+      section.addEventListener("pointerleave",()=>{pointer.active=false;draw()},{passive:true});
+      new ResizeObserver(draw).observe(section);draw();
+    }
+
+    function intro(){
+      const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const chars=[...document.querySelectorAll(".letters")];
+      chars.forEach((word)=>{
+        const label=word.textContent;
+        word.setAttribute("aria-hidden","true");
+        word.innerHTML=[...label].map((char)=>`<span class="hero-ch" aria-hidden="true">${char===" "?"&nbsp;":char}</span>`).join("");
+      });
+      if(reduced){gsap.set(".hero-ch,.hero-portrait,.nav,.foot",{clearProps:"all",opacity:1,y:0,filter:"none",clipPath:"inset(0)"});return}
+      gsap.timeline({defaults:{ease:"power3.out"}})
+        .fromTo(".hero-ch",{yPercent:40,opacity:0,filter:"blur(12px)"},{yPercent:0,opacity:1,filter:"blur(0px)",duration:1.1,stagger:.05},.1)
+        .fromTo(".hero-portrait",{clipPath:"inset(100% 0% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:1.1,ease:"expo.out",clearProps:"clipPath"},.35)
+        .fromTo(".nav,.foot",{opacity:0,y:8},{opacity:1,y:0,duration:.9,stagger:.08},.5);
+    }
+
+    function renderScene(dt){
+      const p=progress.value;const r=Math.min(1,p/RIBBON_END);
+      const lead=r*(LEN+55.4+EXTRA)-55.4-EXTRA+25;
+      ribbons.forEach((mesh,index)=>updateRibbon(mesh,index,lead,r,dt));
+      if(p<=0.001) ribbons.forEach(mesh=>{mesh.visible=false;mesh.material.uniforms.uOpacity.value=0});
+      canvas.style.pointerEvents="auto";
+      if(p<1){
+          raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(ribbons.filter(m=>m.visible),false);const next=hits[0]?.object||null;
+          if(next!==hovered){hovered=next;document.body.style.cursor=hovered?"pointer":""}
+          ribbons.forEach(mesh=>{const target=mesh===hovered?1.12:1;const k=1-Math.pow(.001,dt);mesh.userData.hover+=(target-mesh.userData.hover)*k});
+      }else if(hovered){hovered=null;document.body.style.cursor=""}
+    }
+
+    let last=performance.now(),sceneVisible=true;
+    const sceneObserver=new IntersectionObserver(([entry])=>{sceneVisible=entry.isIntersecting},{rootMargin:"100% 0px"});
+    sceneObserver.observe(helixEl);
+    gsap.ticker.add((time)=>{
+      if(!sceneVisible)return;
+      const now=performance.now();const dt=Math.min(.05,(now-last)/1000);last=now;
+      renderScene(dt);renderer.render(scene,camera);
+    });
+    gsap.ticker.lagSmoothing(500,33);
+
+    const imagesReady=new Promise(resolve=>{const image=new Image();image.onload=resolve;image.onerror=resolve;image.src="assets/img/portrait.JPG"});
+    Promise.all([document.fonts.ready,imagesReady]).then(async()=>{
+      layout();initAboutCode();createTriggers();ScrollTrigger?.refresh?.();
+      await playSignatureIntro();
+      intro();
+      window.addEventListener("resize",()=>{layout();if(window.ScrollTrigger)ScrollTrigger.refresh()},{passive:true});
+    });
+  </script>
+</body>
+</html>
+
