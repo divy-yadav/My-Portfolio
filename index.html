@@ -10,12 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <script type="importmap">
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","opentype.js":"https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.module.js"}}
   </script>
   <style>
     @font-face{font-family:Lastoria;src:url("assets/fonts/LastoriaBoldRegular.otf") format("opentype");font-display:swap}
     @font-face{font-family:Bebas;src:url("assets/fonts/bebas-neue-latin.woff2") format("woff2");font-display:swap}
+    @font-face{font-family:August;src:url("assets/fonts/August-Bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
     :root{--red:#a60721;--white:#fff;--u:min(calc(100vw / 1440),calc(100vh / 825));--stage-h:100vh;--line:0;--dom:0;color-scheme:dark}
     *{box-sizing:border-box}
     html,body{margin:0;min-width:320px;background:var(--red);color:var(--white);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:hidden}
@@ -61,20 +63,20 @@
     .about-backdrop{z-index:-2;background:#050505}
     .about-backdrop>img:first-child,.about-reveal-stars{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;user-select:none;-webkit-user-drag:none}
     .about-backdrop>img:first-child{opacity:.56}
-    .about-reveal-layer{z-index:0;mask-image:radial-gradient(circle var(--reveal-radius) at var(--reveal-x) var(--reveal-y),#000 0%,#000 48%,transparent 100%);-webkit-mask-image:radial-gradient(circle var(--reveal-radius) at var(--reveal-x) var(--reveal-y),#000 0%,#000 48%,transparent 100%);mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;will-change:mask-image,-webkit-mask-image}
+    .about-reveal-layer{z-index:0;mask-image:var(--reveal-mask,radial-gradient(circle var(--reveal-radius) at var(--reveal-x) var(--reveal-y),#000 0%,#000 48%,transparent 100%));-webkit-mask-image:var(--reveal-mask,radial-gradient(circle var(--reveal-radius) at var(--reveal-x) var(--reveal-y),#000 0%,#000 48%,transparent 100%));mask-composite:add;-webkit-mask-composite:source-over;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;will-change:mask-image,-webkit-mask-image}
     .about-reveal-stars{opacity:.98}
     .about-portrait,.about-reveal-portrait{position:absolute;top:0;right:0;width:33.55%;height:100%;object-fit:cover;object-position:center 25%;user-select:none;-webkit-user-drag:none}
     .about-reveal-portrait{z-index:1}
     .about-layout{position:relative;z-index:2;display:block;width:100%;min-height:100svh;padding:0}
     .about-introduction{position:absolute;top:4.9%;left:3.35%;width:61%;}
-    .about-introduction h2{margin:0 0 4.9%;color:#fff;font:400 clamp(104px,11.4vw,164px)/.78 Bebas,Impact,sans-serif;letter-spacing:.012em;white-space:nowrap}
-    .about-biography{max-width:100%;margin:0;color:#fff;font:700 clamp(16px,1.48vw,21px)/1.3 "DM Sans",Arial,sans-serif;letter-spacing:.005em}
+    .about-introduction h2{margin:0 0 4.9%;color:#fff;font:700 clamp(88px,9.4vw,136px)/.82 August,Impact,sans-serif;letter-spacing:.012em;text-transform:uppercase;white-space:nowrap}
+    .about-biography{max-width:100%;margin:0;color:#fff;font:400 clamp(16px,1.48vw,21px)/1.3 Inter,Arial,sans-serif;letter-spacing:.005em}
     .about-thought{position:absolute;left:3.35%;top:70.4%;width:38.5%;padding-top:2.2%;border-top:1px solid rgba(255,255,255,.78)}
     .thought-label{display:none}
     .about-thought blockquote{margin:0;color:#fff}
-    .about-thought blockquote p{margin:0 0 7px;font:italic 700 clamp(17px,1.75vw,25px)/1.2 "DM Sans",Arial,sans-serif;letter-spacing:.018em}
-    .about-thought blockquote strong{font-weight:700}
-    .about-thought cite{display:block;margin-top:22px;color:#fff;font:italic 700 clamp(16px,1.55vw,22px)/1.3 "DM Sans",Arial,sans-serif}
+    .about-thought blockquote p{margin:0 0 7px;font:italic 500 clamp(17px,1.75vw,25px)/1.2 Inter,Arial,sans-serif;letter-spacing:.018em}
+    .about-thought blockquote strong{font-weight:600}
+    .about-thought cite{display:block;margin-top:22px;color:#fff;font:italic 500 clamp(16px,1.55vw,22px)/1.3 Inter,Arial,sans-serif}
     .contact-section{position:relative;min-height:570px;padding:100px max(28px,calc((100vw - 1240px)/2)) 95px;background:#fff;color:#111}
     .contact-content{padding:70px 0 60px;text-align:center}
     .contact-script{display:block;margin-bottom:10px;color:#26272c;font:400 clamp(36px,4vw,54px)/1.15 Lastoria,"Brush Script MT",cursive;transform:rotate(-3deg)}
@@ -105,7 +107,7 @@
       .about-portrait,.about-reveal-portrait{width:42%;height:58%;top:0;object-position:center 20%}
       .about-layout{min-height:100svh;padding:0}
       .about-introduction{top:6%;left:5%;width:90%;padding-right:0}
-      .about-introduction h2{font-size:clamp(76px,17vw,112px);margin-bottom:5vh}
+      .about-introduction h2{font-size:clamp(64px,15vw,96px);margin-bottom:5vh}
       .about-biography{max-width:68%;font-size:clamp(14px,3.6vw,17px);line-height:1.32;text-shadow:0 1px 10px #000}
       .about-thought{left:5%;top:auto;bottom:5%;width:84%;padding-top:18px}
       .about-thought blockquote p{max-width:70%;font-size:clamp(15px,4vw,20px);line-height:1.22;margin-bottom:7px;text-shadow:0 1px 10px #000}
@@ -428,11 +430,22 @@
       const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
       if(!finePointer||reducedMotion)return;
       const position={x:0,y:0,targetX:0,targetY:0,radius:0,targetRadius:0};
+      const trail=[];
+      const trailLife=420;
+      const trailSpacing=11;
+      let lastPointer=null,lastStamp=0;
       let frame=0,last=0;
-      const setMask=()=>{
-        section.style.setProperty("--reveal-x",`${position.x.toFixed(1)}px`);
-        section.style.setProperty("--reveal-y",`${position.y.toFixed(1)}px`);
-        section.style.setProperty("--reveal-radius",`${position.radius.toFixed(1)}px`);
+      const setMask=(now)=>{
+        const masks=[];
+        for(let i=trail.length-1;i>=0;i--){
+          const mark=trail[i],age=(now-mark.time)/trailLife;
+          if(age>=1){trail.splice(i,1);continue}
+          const alpha=.5*(1-age),radius=8+27*(1-age);
+          masks.push(`radial-gradient(circle ${radius.toFixed(1)}px at ${mark.x.toFixed(1)}px ${mark.y.toFixed(1)}px,rgba(0,0,0,${alpha.toFixed(3)}) 0%,rgba(0,0,0,${alpha.toFixed(3)}) 36%,transparent 100%)`);
+        }
+        if(position.radius>.5)masks.unshift(`radial-gradient(circle ${position.radius.toFixed(1)}px at ${position.x.toFixed(1)}px ${position.y.toFixed(1)}px,#000 0%,#000 48%,transparent 100%)`);
+        section.style.setProperty("--reveal-mask",masks.length?masks.join(","):
+          "radial-gradient(circle 0px at 50% 50%,transparent 0%,transparent 100%)");
       };
       const animate=(now)=>{
         const dt=Math.min(.05,(now-last)/1000||1/60);last=now;
@@ -440,27 +453,38 @@
         position.x+=(position.targetX-position.x)*k;
         position.y+=(position.targetY-position.y)*k;
         position.radius+=(position.targetRadius-position.radius)*k;
-        setMask();
+        setMask(now);
         const moving=Math.abs(position.targetX-position.x)>.15||Math.abs(position.targetY-position.y)>.15||Math.abs(position.targetRadius-position.radius)>.15;
-        if(moving){frame=requestAnimationFrame(animate)}else{position.x=position.targetX;position.y=position.targetY;position.radius=position.targetRadius;setMask();frame=0}
+        if(moving||trail.length){frame=requestAnimationFrame(animate)}else{position.x=position.targetX;position.y=position.targetY;position.radius=position.targetRadius;setMask(now);frame=0}
       };
       const start=()=>{if(!frame){last=performance.now();frame=requestAnimationFrame(animate)}};
+      const addTrail=(x,y,time)=>{trail.push({x,y,time});if(trail.length>48)trail.splice(0,trail.length-48);lastStamp=time};
       section.addEventListener("pointerenter",event=>{
         const bounds=section.getBoundingClientRect();
         position.x=position.targetX=event.clientX-bounds.left;
         position.y=position.targetY=event.clientY-bounds.top;
         position.radius=0;
         position.targetRadius=Math.min(170,Math.max(110,bounds.width*.1));
-        setMask();start();
+        lastPointer={x:position.x,y:position.y};
+        setMask(performance.now());start();
       },{passive:true});
       section.addEventListener("pointermove",event=>{
-        const bounds=section.getBoundingClientRect();
-        position.targetX=event.clientX-bounds.left;
-        position.targetY=event.clientY-bounds.top;
+        const bounds=section.getBoundingClientRect(),now=performance.now();
+        const point={x:event.clientX-bounds.left,y:event.clientY-bounds.top};
+        position.targetX=point.x;
+        position.targetY=point.y;
         if(!position.targetRadius)position.targetRadius=Math.min(170,Math.max(110,bounds.width*.1));
+        if(lastPointer){
+          const dx=point.x-lastPointer.x,dy=point.y-lastPointer.y,distance=Math.hypot(dx,dy);
+          const steps=Math.floor(distance/trailSpacing);
+          if(steps){
+            for(let i=1;i<=steps;i++){const t=i/steps;addTrail(lastPointer.x+dx*t,lastPointer.y+dy*t,now)}
+          }else if(now-lastStamp>28&&distance>1){addTrail(point.x,point.y,now)}
+        }
+        lastPointer=point;
         start();
       },{passive:true});
-      section.addEventListener("pointerleave",()=>{position.targetRadius=0;start()},{passive:true});
+      section.addEventListener("pointerleave",()=>{lastPointer=null;position.targetRadius=0;start()},{passive:true});
       window.addEventListener("resize",()=>{
         if(position.targetRadius){const bounds=section.getBoundingClientRect();position.targetRadius=Math.min(170,Math.max(110,bounds.width*.1));start()}
       },{passive:true});
