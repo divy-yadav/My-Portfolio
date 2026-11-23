@@ -56,17 +56,25 @@
     .hero-ch{display:inline-block;will-change:transform,opacity,filter}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .gl{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:block;pointer-events:auto;outline:none}
-    .about-section{position:relative;isolation:isolate;min-height:100svh;overflow:hidden;padding:115px max(28px,calc((100vw - 1240px)/2));background:#000;color:#fff}
-    .about-code-canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
-    .about-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(42px,8vw,120px);align-items:center;min-height:calc(100svh - 230px);padding:clamp(72px,10vh,130px) 0 38px}
-    .about-introduction h2{margin:0 0 28px;color:#fff;font:400 clamp(74px,10vw,138px)/.78 Bebas,Impact,sans-serif;letter-spacing:.015em}
-    .about-biography{max-width:54ch;margin:0;color:#f2f2f2;font:400 clamp(16px,1.35vw,19px)/1.72 "DM Sans",Arial,sans-serif}
-    .about-thought{max-width:560px}
-    .thought-label{margin:0 0 26px;color:#ffffffa6;font:400 10px/1.4 "DM Mono",monospace;letter-spacing:.14em}
+    .about-section{--reveal-x:50%;--reveal-y:50%;--reveal-radius:0px;position:relative;isolation:isolate;min-height:100svh;overflow:hidden;padding:0;background:#050505;color:#fff}
+    .about-backdrop,.about-reveal-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+    .about-backdrop{z-index:-2;background:#050505}
+    .about-backdrop img,.about-reveal-stars{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;user-select:none;-webkit-user-drag:none}
+    .about-backdrop>img:first-child{opacity:.56}
+    .about-reveal-layer{z-index:0;mask-image:radial-gradient(circle var(--reveal-radius) at var(--reveal-x) var(--reveal-y),#000 0%,#000 48%,transparent 100%);-webkit-mask-image:radial-gradient(circle var(--reveal-radius) at var(--reveal-x) var(--reveal-y),#000 0%,#000 48%,transparent 100%);mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;will-change:mask-image,-webkit-mask-image}
+    .about-reveal-stars{opacity:.98}
+    .about-portrait,.about-reveal-portrait{position:absolute;top:0;right:0;width:33.55%;height:100%;object-fit:cover;object-position:center 25%;user-select:none;-webkit-user-drag:none}
+    .about-reveal-portrait{z-index:1}
+    .about-layout{position:relative;z-index:2;display:block;width:100%;min-height:100svh;padding:0}
+    .about-introduction{position:absolute;top:4.9%;left:3.35%;width:61%;}
+    .about-introduction h2{margin:0 0 4.9%;color:#fff;font:400 clamp(104px,11.4vw,164px)/.78 Bebas,Impact,sans-serif;letter-spacing:.012em;white-space:nowrap}
+    .about-biography{max-width:100%;margin:0;color:#fff;font:700 clamp(16px,1.48vw,21px)/1.3 "DM Sans",Arial,sans-serif;letter-spacing:.005em}
+    .about-thought{position:absolute;left:3.35%;top:70.4%;width:38.5%;padding-top:2.2%;border-top:1px solid rgba(255,255,255,.78)}
+    .thought-label{display:none}
     .about-thought blockquote{margin:0;color:#fff}
-    .about-thought blockquote p{margin:0 0 22px;font:400 clamp(24px,3vw,42px)/1.2 "DM Sans",Arial,sans-serif;letter-spacing:-.045em}
+    .about-thought blockquote p{margin:0 0 7px;font:italic 700 clamp(17px,1.75vw,25px)/1.2 "DM Sans",Arial,sans-serif;letter-spacing:.018em}
     .about-thought blockquote strong{font-weight:700}
-    .about-thought cite{display:block;margin-top:32px;color:#ffffffbd;font:400 14px/1.4 "DM Sans",Arial,sans-serif;font-style:normal}
+    .about-thought cite{display:block;margin-top:22px;color:#fff;font:italic 700 clamp(16px,1.55vw,22px)/1.3 "DM Sans",Arial,sans-serif}
     .contact-section{position:relative;min-height:570px;padding:100px max(28px,calc((100vw - 1240px)/2)) 95px;background:#fff;color:#111}
     .contact-content{padding:70px 0 60px;text-align:center}
     .contact-script{display:block;margin-bottom:10px;color:#26272c;font:400 clamp(36px,4vw,54px)/1.15 Lastoria,"Brush Script MT",cursive;transform:rotate(-3deg)}
@@ -92,12 +100,16 @@
       .hero-bio{max-width:62vw;font-size:10px}
       .scroll-cue{font-size:10px}
       .nav-links{display:none}
-      .about-section{padding:78px 22px}
-      .about-layout{grid-template-columns:1fr;gap:52px;min-height:calc(100svh - 156px);padding:62px 0 20px}
-      .about-introduction h2{font-size:clamp(72px,19vw,112px);margin-bottom:22px}
-      .about-biography{font-size:16px;line-height:1.65}
-      .thought-label{font-size:9px;margin-bottom:20px}
-      .about-thought blockquote p{font-size:clamp(24px,6vw,34px);margin-bottom:16px}
+      .about-section{min-height:100svh;padding:0}
+      .about-backdrop img,.about-reveal-stars{object-position:center}
+      .about-portrait,.about-reveal-portrait{width:42%;height:58%;top:0;object-position:center 20%}
+      .about-layout{min-height:100svh;padding:0}
+      .about-introduction{top:6%;left:5%;width:90%;padding-right:0}
+      .about-introduction h2{font-size:clamp(76px,17vw,112px);margin-bottom:5vh}
+      .about-biography{max-width:68%;font-size:clamp(14px,3.6vw,17px);line-height:1.32;text-shadow:0 1px 10px #000}
+      .about-thought{left:5%;top:auto;bottom:5%;width:84%;padding-top:18px}
+      .about-thought blockquote p{max-width:70%;font-size:clamp(15px,4vw,20px);line-height:1.22;margin-bottom:7px;text-shadow:0 1px 10px #000}
+      .about-thought cite{margin-top:14px;font-size:15px}
       .contact-section{min-height:550px;padding:78px 22px 86px}
       .contact-content{padding:78px 0 50px}
       .contact-content h2{font-size:clamp(64px,16vw,100px)}
@@ -147,20 +159,26 @@
       </div>
     </section>
     <section class="about-section" id="about" aria-labelledby="about-title">
-      <canvas class="about-code-canvas" aria-hidden="true"></canvas>
+      <div class="about-backdrop" aria-hidden="true">
+        <img src="assets/img/starrynightbw.png" alt="" draggable="false">
+        <img class="about-portrait" src="assets/img/AboutMeBW.png" alt="" draggable="false">
+      </div>
+      <div class="about-reveal-layer" aria-hidden="true">
+        <img class="about-reveal-stars" src="assets/img/starrynight.png" alt="" draggable="false">
+        <img class="about-reveal-portrait" src="assets/img/AboutMe.png" alt="" draggable="false">
+      </div>
       <div class="about-layout">
         <div class="about-introduction">
-          <h2 id="about-title">About<br>Me.</h2>
-          <p class="about-biography">I'm Divy Yadav, a developer, designer, writer and creator with an endless curiosity for the world around me. I love building things, exploring ideas and expressing myself through technology, art and storytelling. From writing poetry and developing digital products to leading teams and capturing little moments, I've always found myself drawn to more than just one thing.</p>
+          <h2 id="about-title">About Me</h2>
+          <p class="about-biography">I'm Divy Yadav, a developer, designer, writer and a curious human who has never been particularly good at sticking to just one thing. From building websites and digital experiences to writing poetry, creating art, and leading teams, I've always found myself somewhere between logic and imagination. I love turning ideas into something real, exploring the unexplored yet, and finding stories in the smallest moments. I don't believe in limiting myself to a single title or passion. I'm just someone with too many interests, a head full of ideas, and an endless desire to create, learn, and experience everything life has to offer.</p>
         </div>
         <aside class="about-thought">
-          <p class="thought-label">A THOUGHT I KEEP COMING BACK TO</p>
           <blockquote>
             <p>I don't want to spend my life becoming just one thing.</p>
             <p>There is too much to learn, too much to create, and too much of the world left to discover.</p>
             <p><strong>Not there yet. Becoming.</strong></p>
           </blockquote>
-          <cite>— Divy Yadav</cite>
+          <cite>— Divy Yadav [It's okay if you don't read it]</cite>
         </aside>
       </div>
     </section>
@@ -399,34 +417,53 @@
         onEnterBack:()=>{stage.style.overflow="hidden"},
         onRefresh:()=>{stage.style.overflow="hidden"}
       });
-      gsap.fromTo(".about-introduction,.about-thought",{y:72},{y:0,ease:"none",scrollTrigger:{trigger:".about-section",start:"top bottom",end:"top top",scrub:.65}});
       gsap.fromTo(".contact-content",{y:36,autoAlpha:0},{y:0,autoAlpha:1,duration:.9,ease:"power3.out",scrollTrigger:{trigger:".contact-section",start:"top 75%",once:true}});
       window.__scrollTrigger=pinTrigger;
     }
 
-    function initAboutCode(){
-      const section=document.querySelector(".about-section"),canvas=document.querySelector(".about-code-canvas"),ctx=canvas.getContext("2d");
-      if(!ctx)return;
-      const pointer={x:-1000,y:-1000,active:false};
-      const rows=[
-        "const curiosity = keepLooking();","function makeSomething(real) {","  return ideas.map((idea) => create(idea));","// a little more to learn, always","const worlds = [design, code, story];","if (it feels impossible) keep going;","class Becoming extends Everything {","  build(); write(); explore();","export default unfinished;"
-      ];
-      function draw(){
-        const rect=section.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5),w=rect.width,h=rect.height;
-        if(!w||!h)return;
-        if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+"px";canvas.style.height=h+"px"}
-        ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.font="12px 'DM Mono', monospace";ctx.textBaseline="top";
-        const line=34,cols=Math.ceil(w/420);
-        for(let y=28,row=0;y<h;y+=line,row++)for(let col=0;col<cols;col++){
-          const x=24+col*420+((row%3)*13),text=rows[(row+col*2)%rows.length];
-          let alpha=.105;
-          if(pointer.active){const dx=x+150-pointer.x,dy=y+7-pointer.y,dist=Math.hypot(dx,dy);alpha=Math.max(alpha,.28*Math.max(0,1-dist/230))}
-          ctx.fillStyle=`rgba(190,205,255,${alpha})`;ctx.fillText(text,x,y);
-        }
-      }
-      section.addEventListener("pointermove",event=>{const r=section.getBoundingClientRect();pointer.x=event.clientX-r.left;pointer.y=event.clientY-r.top;pointer.active=true;draw()},{passive:true});
-      section.addEventListener("pointerleave",()=>{pointer.active=false;draw()},{passive:true});
-      new ResizeObserver(draw).observe(section);draw();
+    function initAboutReveal(){
+      const section=document.querySelector(".about-section");
+      if(!section)return;
+      const finePointer=matchMedia("(hover: hover) and (pointer: fine)").matches;
+      const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if(!finePointer||reducedMotion)return;
+      const position={x:0,y:0,targetX:0,targetY:0,radius:0,targetRadius:0};
+      let frame=0,last=0;
+      const setMask=()=>{
+        section.style.setProperty("--reveal-x",`${position.x.toFixed(1)}px`);
+        section.style.setProperty("--reveal-y",`${position.y.toFixed(1)}px`);
+        section.style.setProperty("--reveal-radius",`${position.radius.toFixed(1)}px`);
+      };
+      const animate=(now)=>{
+        const dt=Math.min(.05,(now-last)/1000||1/60);last=now;
+        const k=1-Math.exp(-dt*13);
+        position.x+=(position.targetX-position.x)*k;
+        position.y+=(position.targetY-position.y)*k;
+        position.radius+=(position.targetRadius-position.radius)*k;
+        setMask();
+        const moving=Math.abs(position.targetX-position.x)>.15||Math.abs(position.targetY-position.y)>.15||Math.abs(position.targetRadius-position.radius)>.15;
+        if(moving){frame=requestAnimationFrame(animate)}else{position.x=position.targetX;position.y=position.targetY;position.radius=position.targetRadius;setMask();frame=0}
+      };
+      const start=()=>{if(!frame){last=performance.now();frame=requestAnimationFrame(animate)}};
+      section.addEventListener("pointerenter",event=>{
+        const bounds=section.getBoundingClientRect();
+        position.x=position.targetX=event.clientX-bounds.left;
+        position.y=position.targetY=event.clientY-bounds.top;
+        position.radius=0;
+        position.targetRadius=Math.min(340,Math.max(230,bounds.width*.22));
+        setMask();start();
+      },{passive:true});
+      section.addEventListener("pointermove",event=>{
+        const bounds=section.getBoundingClientRect();
+        position.targetX=event.clientX-bounds.left;
+        position.targetY=event.clientY-bounds.top;
+        if(!position.targetRadius)position.targetRadius=Math.min(340,Math.max(230,bounds.width*.22));
+        start();
+      },{passive:true});
+      section.addEventListener("pointerleave",()=>{position.targetRadius=0;start()},{passive:true});
+      window.addEventListener("resize",()=>{
+        if(position.targetRadius){const bounds=section.getBoundingClientRect();position.targetRadius=Math.min(340,Math.max(230,bounds.width*.22));start()}
+      },{passive:true});
     }
 
     function intro(){
@@ -469,7 +506,7 @@
 
     const imagesReady=new Promise(resolve=>{const image=new Image();image.onload=resolve;image.onerror=resolve;image.src="assets/img/portrait.JPG"});
     Promise.all([document.fonts.ready,imagesReady]).then(async()=>{
-      layout();initAboutCode();createTriggers();ScrollTrigger?.refresh?.();
+      layout();initAboutReveal();createTriggers();ScrollTrigger?.refresh?.();
       await playSignatureIntro();
       intro();
       window.addEventListener("resize",()=>{layout();if(window.ScrollTrigger)ScrollTrigger.refresh()},{passive:true});
