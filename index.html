@@ -414,7 +414,6 @@
       let pinTrigger;
       gsap.timeline({scrollTrigger:{trigger:helixEl,start:"top top",end:()=>`+=${pinLength}`,scrub:.6,invalidateOnRefresh:true}})
         .to(".view",{yPercent:-100,duration:1-RIBBON_END,ease:"none"},RIBBON_END);
-      gsap.fromTo(".about-section",{y:()=>innerHeight*.72},{y:0,ease:"none",scrollTrigger:{trigger:helixEl,start:()=>`top+=${pinLength*RIBBON_END} top`,end:()=>`+=${pinLength*(1-RIBBON_END)}`,scrub:.6,invalidateOnRefresh:true}});
       pinTrigger=ScrollTrigger.create({
         trigger:helixEl,start:"top top",end:()=>"+="+pinLength,pin:stage,pinSpacing:false,anticipatePin:1,invalidateOnRefresh:true,
         onUpdate:st=>{progress.value=st.progress},
