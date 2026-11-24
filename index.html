@@ -386,7 +386,9 @@
     let trackLength=0;
     function layout(){
       trackLength=innerHeight*PIN_VH(innerWidth);
-      pinLength=trackLength;
+      // Keep the helix's original travel, then give the About section a short
+      // quarter-screen handoff instead of a full red screen after the cards.
+      pinLength=trackLength*RIBBON_END+innerHeight*.25;
       helixEl.style.height=`${pinLength}px`;
       stage.style.setProperty("--stage-h",`${innerHeight}px`);
       stage.style.height=`${innerHeight}px`;
@@ -406,6 +408,7 @@
         helixEl.style.height=`${innerHeight}px`;stage.style.height=`${innerHeight}px`;stage.style.setProperty("--stage-h",`${innerHeight}px`);stage.style.overflow="hidden";return;
       }
       const partLen=()=>trackLength*.45+innerHeight*.5;
+      const sceneEnd=()=>pinLength/trackLength;
       gsap.timeline({scrollTrigger:{trigger:helixEl,start:"top top",end:()=>`+=${partLen()}`,scrub:.6,invalidateOnRefresh:true}})
         .to(".line-top",{x:()=>innerWidth,ease:"none"},0)
         .to(".line-bottom",{x:()=>-innerWidth,ease:"none"},0)
@@ -413,10 +416,10 @@
         .to(".hero-bio",{opacity:0,y:24,duration:.3,ease:"none"},0);
       let pinTrigger;
       gsap.timeline({scrollTrigger:{trigger:helixEl,start:"top top",end:()=>`+=${pinLength}`,scrub:.6,invalidateOnRefresh:true}})
-        .to(".view",{yPercent:-100,duration:1-RIBBON_END,ease:"none"},RIBBON_END);
+        .to(".view",{yPercent:-100,duration:()=>Math.max(.001,sceneEnd()-RIBBON_END),ease:"none"},RIBBON_END);
       pinTrigger=ScrollTrigger.create({
         trigger:helixEl,start:"top top",end:()=>"+="+pinLength,pin:stage,pinSpacing:false,anticipatePin:1,invalidateOnRefresh:true,
-        onUpdate:st=>{progress.value=st.progress},
+        onUpdate:st=>{progress.value=st.progress*sceneEnd()},
         onLeave:()=>{requestAnimationFrame(()=>{if(pinTrigger&&!pinTrigger.isActive)gsap.set(stage,{clearProps:"transform"})})},
         onEnterBack:()=>{stage.style.overflow="hidden"},
         onRefresh:()=>{stage.style.overflow="hidden"}
