@@ -59,7 +59,7 @@
     .hero-ch{display:inline-block;will-change:transform,opacity,filter}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .gl{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:block;pointer-events:auto;outline:none}
-    .about-section{--reveal-x:50%;--reveal-y:50%;--reveal-radius:0px;position:relative;isolation:isolate;min-height:100svh;overflow:hidden;padding:0;background:#050505;color:#fff}
+    .about-section{--reveal-x:50%;--reveal-y:50%;--reveal-radius:0px;position:relative;z-index:4;isolation:isolate;min-height:100svh;overflow:hidden;padding:0;background:#050505;color:#fff}
     .about-backdrop,.about-reveal-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
     .about-backdrop{z-index:-2;background:#050505}
     .about-backdrop>img:first-child,.about-reveal-stars{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;user-select:none;-webkit-user-drag:none}
@@ -76,6 +76,7 @@
     .thought-label{display:none}
     .about-thought blockquote{margin:0;color:#fff}
     .about-thought blockquote p{margin:0 0 7px;font:italic 500 clamp(17px,1.75vw,25px)/1.2 Inter,Arial,sans-serif;letter-spacing:.018em}
+    .about-thought blockquote p:first-child{font-family:"Space Grotesk",Arial,sans-serif}
     .about-thought blockquote strong{font-weight:600}
     .about-thought cite{display:block;margin-top:22px;color:#fff;font:italic 500 clamp(16px,1.55vw,22px)/1.3 Inter,Arial,sans-serif}
     .contact-section{position:relative;min-height:570px;padding:100px max(28px,calc((100vw - 1240px)/2)) 95px;background:#fff;color:#111}
@@ -413,6 +414,7 @@
       let pinTrigger;
       gsap.timeline({scrollTrigger:{trigger:helixEl,start:"top top",end:()=>`+=${pinLength}`,scrub:.6,invalidateOnRefresh:true}})
         .to(".view",{yPercent:-100,duration:1-RIBBON_END,ease:"none"},RIBBON_END);
+      gsap.fromTo(".about-section",{y:()=>innerHeight*.72},{y:0,ease:"none",scrollTrigger:{trigger:helixEl,start:()=>`top+=${pinLength*RIBBON_END} top`,end:()=>`+=${pinLength*(1-RIBBON_END)}`,scrub:.6,invalidateOnRefresh:true}});
       pinTrigger=ScrollTrigger.create({
         trigger:helixEl,start:"top top",end:()=>"+="+pinLength,pin:stage,pinSpacing:false,anticipatePin:1,invalidateOnRefresh:true,
         onUpdate:st=>{progress.value=st.progress},
