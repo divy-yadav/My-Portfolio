@@ -62,20 +62,25 @@
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .gl{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:block;pointer-events:auto;outline:none}
     .about-section{--about-u:min(calc(100vw / 1440),calc(100svh / 825));position:relative;z-index:4;isolation:isolate;width:100%;height:100svh;min-height:620px;overflow:hidden;padding:0;background:var(--red);color:#fff}
+    .about-pattern{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background-image:radial-gradient(circle,rgba(255,255,255,.8) .65px,transparent .9px);background-size:44px 44px;mix-blend-mode:screen}
     .about-banner{position:absolute;top:4.5vh;left:3.55vw;width:92.9vw;height:54.1vh;overflow:visible;background:#eee}
-    .about-banner-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 8%}
-    .about-banner-name{position:absolute;z-index:1;left:2.1%;bottom:calc(-1.3vh - 5px);margin:0;color:var(--red);font:900 calc(142 * var(--about-u))/.84 Satoshi,Arial,sans-serif;letter-spacing:-.075em;white-space:nowrap}
+    .about-banner-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 8%;clip-path:inset(0);transform-origin:center 42%;will-change:clip-path,transform}
+    .about-gl{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;opacity:0;pointer-events:none;clip-path:inset(100% 0% 0% 0%);will-change:clip-path,opacity}
+    .about-banner-name{position:absolute;z-index:1;left:2.1%;bottom:calc(-1.3vh - 5px);margin:0;color:var(--red);font:900 calc(142 * var(--about-u))/.84 Satoshi,Arial,sans-serif;letter-spacing:-.075em;white-space:nowrap;will-change:clip-path,transform}
+    .about-name-velocity{display:block;transform-origin:center center;will-change:transform}
     .about-banner-meta{position:absolute;z-index:2;left:0;right:0;bottom:-16px;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;color:#fff;font:600 max(9px,calc(14.1 * var(--about-u)))/1 Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
     .about-banner-meta span:nth-child(2){text-align:center}
     .about-banner-meta span:last-child{text-align:right}
-    .about-lower{position:absolute;top:calc(515 * var(--about-u));left:calc(70 * var(--about-u));right:calc(55 * var(--about-u));display:grid;grid-template-columns:1fr 1fr;gap:calc(80 * var(--about-u));align-items:start}
+    .about-lower{position:absolute;z-index:2;top:calc(515 * var(--about-u));left:calc(70 * var(--about-u));right:calc(55 * var(--about-u));display:grid;grid-template-columns:1fr 1fr;gap:calc(80 * var(--about-u));align-items:start}
     .about-human{margin:calc(63 * var(--about-u)) 0 0;color:#fff;font:500 calc(80 * var(--about-u))/.98 "General Sans",Arial,sans-serif;letter-spacing:-.055em}
+    .about-line-mask{display:block;overflow:hidden;line-height:.98}
     .about-human-line{display:flex;align-items:baseline;gap:calc(34 * var(--about-u));white-space:nowrap}
     .about-human-line--second{display:block}
     .about-human-the{font:400 calc(91 * var(--about-u))/.7 Italianno,"Brush Script MT",cursive;letter-spacing:-.02em}
     .about-copy{padding-top:calc(31 * var(--about-u));color:#fff;font:500 calc(24 * var(--about-u))/1.08 "General Sans",Arial,sans-serif;letter-spacing:-.015em}
     .about-copy p{margin:0 0 calc(22 * var(--about-u))}
     .about-copy .about-ps{margin-top:calc(26 * var(--about-u));font-style:italic;font-weight:500}
+    .about-word{display:inline-block;opacity:1}
     .contact-section{position:relative;min-height:570px;padding:100px max(28px,calc((100vw - 1240px)/2)) 95px;background:#fff;color:#111}
     .contact-content{padding:70px 0 60px;text-align:center}
     .contact-script{display:block;margin-bottom:10px;color:#26272c;font:400 clamp(36px,4vw,54px)/1.15 Lastoria,"Brush Script MT",cursive;transform:rotate(-3deg)}
@@ -102,11 +107,13 @@
       .scroll-cue{font-size:10px}
       .nav-links{display:none}
       .about-section{height:auto;min-height:100svh;padding:16px 18px 36px;overflow:visible}
+      .about-pattern{position:absolute;inset:0}
       .about-banner{position:relative;top:auto;left:auto;width:100%;height:55svh;min-height:280px;max-height:446px;margin-top:8px}
       .about-banner-name{left:12px;bottom:calc(-.5vh - 5px);font-size:clamp(50px,12vw,92px);letter-spacing:-.075em}
       .about-banner-meta{bottom:-14px;font-size:clamp(8px,1.7vw,14.1px);letter-spacing:.1em}
       .about-lower{position:relative;top:auto;left:auto;right:auto;grid-template-columns:1fr;gap:24px;margin:34px 0 0}
       .about-human{margin:0;font-size:clamp(52px,12vw,78px);line-height:.96}
+      .about-line-mask{line-height:.96}
       .about-human-line{gap:14px}
       .about-human-the{font-size:1.15em}
       .about-copy{padding-top:0;font-size:clamp(17px,4.2vw,21px);line-height:1.25}
@@ -161,13 +168,15 @@
       </div>
     </section>
     <section class="about-section" id="about" aria-labelledby="about-title">
+      <div class="about-pattern" aria-hidden="true"></div>
       <div class="about-banner">
         <img class="about-banner-image" src="assets/img/banner_aboutme.png" alt="Divy Yadav in a suit against a textured light backdrop" draggable="false">
-        <p class="about-banner-name" aria-hidden="true">DIVY YADAV.</p>
+        <canvas class="about-gl" aria-hidden="true"></canvas>
+        <p class="about-banner-name" aria-hidden="true"><span class="about-name-velocity">DIVY YADAV.</span></p>
         <div class="about-banner-meta"><span>HUMAN BEHIND THE SCREEN</span><span>DIVY YADAV</span><span>2008 - PRESENT</span></div>
       </div>
       <div class="about-lower">
-        <h2 class="about-human" id="about-title"><span class="about-human-line">About <i class="about-human-the">{the}</i></span><span class="about-human-line about-human-line--second">Human.</span></h2>
+        <h2 class="about-human" id="about-title"><span class="about-line-mask"><span class="about-human-line">About <i class="about-human-the">{the}</i></span></span><span class="about-line-mask"><span class="about-human-line about-human-line--second">Human.</span></span></h2>
         <div class="about-copy">
           <p>I'm a multidisciplinary creator exploring the intersection of technology, design and human expression. I enjoy building meaningful digital experiences, solving problems creatively and bringing ideas to life.</p>
           <p>Beyond my work, I'm driven by an endless curiosity for the world and everything it has to offer.</p>
@@ -388,12 +397,190 @@
       renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(w,h,false);
     }
 
+    function setupAboutWarp(){
+      const section=document.querySelector(".about-section");
+      const canvas=section.querySelector(".about-gl");
+      const image=section.querySelector(".about-banner-image");
+      let renderer;
+      try{
+        renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:false,powerPreference:"low-power"});
+      }catch(error){
+        console.warn("About image warp unavailable; using the original banner image.",error);
+        return {canvas,update:()=>{}};
+      }
+      renderer.setClearColor(0x000000,0);
+      renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+      const scene=new THREE.Scene();
+      const camera=new THREE.OrthographicCamera(-1,1,1,-1,.1,10);
+      camera.position.z=1;
+      const uniforms={
+        uMap:{value:null},
+        uStrength:{value:0},
+        uTime:{value:0},
+        uImageAspect:{value:3},
+        uViewAspect:{value:3}
+      };
+      const material=new THREE.ShaderMaterial({
+        uniforms,
+        transparent:true,
+        depthWrite:false,
+        vertexShader:`varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+        fragmentShader:`
+          uniform sampler2D uMap;
+          uniform float uStrength;
+          uniform float uTime;
+          uniform float uImageAspect;
+          uniform float uViewAspect;
+          varying vec2 vUv;
+          void main(){
+            vec2 uv=vUv;
+            if(uImageAspect>uViewAspect){float crop=uViewAspect/uImageAspect;uv.x=.5+(uv.x-.5)*crop;}
+            else{float crop=uImageAspect/uViewAspect;uv.y=.5+(uv.y-.5)*crop;}
+            float waveX=sin(uv.y*18.0+uTime*2.2);
+            float waveY=cos(uv.x*13.0-uTime*1.6);
+            uv+=vec2(waveX,waveY)*uStrength;
+            gl_FragColor=texture2D(uMap,uv);
+            #include <colorspace_fragment>
+          }
+        `
+      });
+      const mesh=new THREE.Mesh(new THREE.PlaneGeometry(2,2),material);
+      scene.add(mesh);
+      let ready=false,lastWidth=0,lastHeight=0;
+      const resize=()=>{
+        const rect=canvas.parentElement.getBoundingClientRect();
+        if(!rect.width||!rect.height)return false;
+        if(rect.width!==lastWidth||rect.height!==lastHeight){
+          lastWidth=rect.width;lastHeight=rect.height;
+          renderer.setSize(rect.width,rect.height,false);
+          uniforms.uViewAspect.value=rect.width/rect.height;
+          uniforms.uImageAspect.value=(image.naturalWidth||1920)/(image.naturalHeight||566);
+        }
+        return true;
+      };
+      const render=()=>{if(ready&&resize())renderer.render(scene,camera)};
+      const texture=new THREE.TextureLoader().load(image.currentSrc||image.src,()=>{
+        texture.colorSpace=THREE.SRGBColorSpace;
+        texture.minFilter=THREE.LinearFilter;
+        texture.magFilter=THREE.LinearFilter;
+        texture.generateMipmaps=false;
+        uniforms.uMap.value=texture;
+        ready=true;
+        render();
+      });
+      const observer=new ResizeObserver(render);
+      observer.observe(canvas.parentElement);
+      return {
+        canvas,
+        update:(strength,time)=>{
+          uniforms.uStrength.value=strength;
+          uniforms.uTime.value=time;
+          render();
+        },
+        dispose:()=>{observer.disconnect();texture.dispose();material.dispose();mesh.geometry.dispose();renderer.dispose()}
+      };
+    }
+
+    function prepareAboutWords(){
+      document.querySelectorAll(".about-copy > p").forEach((paragraph)=>{
+        if(paragraph.dataset.wordsReady)return;
+        const copy=paragraph.textContent;
+        paragraph.setAttribute("aria-label",copy);
+        paragraph.replaceChildren();
+        copy.split(/(\s+)/).forEach((part)=>{
+          if(!part.trim()){paragraph.append(document.createTextNode(part));return}
+          const word=document.createElement("span");word.className="about-word";word.setAttribute("aria-hidden","true");word.textContent=part;paragraph.append(word);
+        });
+        paragraph.dataset.wordsReady="true";
+      });
+    }
+
+    function buildAboutSequence(shouldPin,aboutWarp){
+      const about=document.querySelector(".about-section");
+      if(!about)return;
+      const image=about.querySelector(".about-banner-image");
+      const name=about.querySelector(".about-banner-name");
+      const velocityName=about.querySelector(".about-name-velocity");
+      const pattern=about.querySelector(".about-pattern");
+      const captions=[...about.querySelectorAll(".about-banner-meta span")];
+      const headingLines=[...about.querySelectorAll(".about-human-line")];
+      const handwritten=about.querySelector(".about-human-the");
+      const bio=about.querySelectorAll(".about-copy > p:not(.about-ps)");
+      const firstBio=[...bio[0].querySelectorAll(".about-word")];
+      const secondBio=[...bio[1].querySelectorAll(".about-word")];
+      const footnote=[...about.querySelectorAll(".about-ps .about-word")];
+      const warp={strength:.006,time:0};
+
+      const skewName=gsap.quickTo(velocityName,"skewX",{duration:.24,ease:"power2.out"});
+      const stretchName=gsap.quickTo(velocityName,"scaleX",{duration:.24,ease:"power2.out"});
+      const tl=gsap.timeline({
+        defaults:{ease:"none"},
+        scrollTrigger:{
+          trigger:about,
+          start:shouldPin?"top top":"top 82%",
+          end:()=>shouldPin?`+=${innerHeight*1.75}`:"bottom 18%",
+          pin:shouldPin?about:false,
+          pinSpacing:shouldPin,
+          anticipatePin:shouldPin?1:0,
+          scrub:.7,
+          invalidateOnRefresh:true,
+          onUpdate:(self)=>{
+            const velocity=self.getVelocity();
+            skewName(clamp(-3,3,velocity/850));
+            stretchName(1+Math.min(.018,Math.abs(velocity)/85000));
+          },
+          onScrubComplete:()=>{skewName(0);stretchName(1)}
+        }
+      });
+
+      // The crimson carries through from the hero; this restrained texture is
+      // the only background entrance so the composition stays faithful.
+      tl.to(pattern,{opacity:.07,duration:.15},0);
+
+      // Reveal the original banner from its lower edge; the temporary shader
+      // displacement decays to zero as the crop finishes opening.
+      tl.fromTo(image,
+        {clipPath:"inset(100% 0% 0% 0%)",scale:1.1,y:12},
+        {clipPath:"inset(0% 0% 0% 0%)",scale:1,y:0,duration:.2},
+        .15
+      );
+      tl.fromTo(aboutWarp.canvas,{clipPath:"inset(100% 0% 0% 0%)",autoAlpha:0},{clipPath:"inset(0% 0% 0% 0%)",autoAlpha:1,duration:.2},.15);
+      tl.fromTo(warp,{strength:.006,time:0},{strength:0,time:2,duration:.2,onUpdate:()=>aboutWarp.update(warp.strength,warp.time)},.15);
+      tl.to(image,{y:-9,duration:.35},.35);
+      tl.to(image,{y:0,duration:.2},.7);
+      tl.to(aboutWarp.canvas,{autoAlpha:0,duration:.04,ease:"power2.out"},.31);
+
+      // Lift the display name through its own crop; only its inner wordmark
+      // receives the restrained velocity response.
+      tl.fromTo(name,
+        {clipPath:"inset(100% 0% 0% 0%)",y:46},
+        {clipPath:"inset(0% 0% 0% 0%)",y:0,duration:.15,ease:"power2.out"},
+        .35
+      );
+
+      tl.fromTo(captions,{opacity:0,y:8},{opacity:1,y:0,duration:.07,stagger:.012,ease:"power2.out"},.5);
+      tl.fromTo(headingLines,{yPercent:108},{yPercent:0,duration:.12,stagger:.02,ease:"power3.out"},.6);
+      tl.fromTo(handwritten,{clipPath:"inset(0% 100% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.08,ease:"power2.out"},.67);
+
+      tl.fromTo(firstBio,{opacity:.78},{opacity:1,duration:.09,stagger:{each:.0018},ease:"none"},.75);
+      tl.fromTo(secondBio,{opacity:.78},{opacity:1,duration:.08,stagger:{each:.0018},ease:"none"},.82);
+      tl.fromTo(footnote,{opacity:.78,y:5},{opacity:1,y:0,duration:.055,stagger:{each:.002},ease:"power2.out"},.91);
+
+      // Leave the composition pixel-stable at the end of the pin.
+      tl.to(image,{scale:1,y:0,duration:.1,ease:"none"},.9);
+      tl.to(name,{y:0,duration:.1,ease:"none"},.9);
+      tl.to(pattern,{opacity:.07,duration:.1},.9);
+      window.__aboutTimeline=tl;
+      return tl;
+    }
+
     function createTriggers(){
       if(!window.gsap||!window.ScrollTrigger){console.error("GSAP / ScrollTrigger failed to load.");return}
       gsap.registerPlugin(ScrollTrigger);
       const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
       if(reduced){
         gsap.set(".nav,.foot",{clearProps:"all",opacity:1,y:0});
+        gsap.set(".about-pattern",{opacity:.07});
         helixEl.style.height=`${innerHeight}px`;stage.style.height=`${innerHeight}px`;stage.style.setProperty("--stage-h",`${innerHeight}px`);stage.style.overflow="hidden";return;
       }
       const partLen=()=>trackLength*.45+innerHeight*.5;
@@ -413,6 +600,11 @@
         onEnterBack:()=>{stage.style.overflow="hidden"},
         onRefresh:()=>{stage.style.overflow="hidden"}
       });
+      prepareAboutWords();
+      const aboutWarp=setupAboutWarp();
+      const aboutMotion=gsap.matchMedia();
+      aboutMotion.add("(min-width: 768px)",()=>buildAboutSequence(true,aboutWarp));
+      aboutMotion.add("(max-width: 767px)",()=>buildAboutSequence(false,aboutWarp));
       gsap.fromTo(".contact-content",{y:36,autoAlpha:0},{y:0,autoAlpha:1,duration:.9,ease:"power3.out",scrollTrigger:{trigger:".contact-section",start:"top 75%",once:true}});
       window.__scrollTrigger=pinTrigger;
     }
