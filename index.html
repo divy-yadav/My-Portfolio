@@ -64,14 +64,16 @@
     .about-section{--about-u:min(calc(100vw / 1440),calc(100svh / 825));position:relative;z-index:4;isolation:isolate;width:100%;height:100svh;min-height:620px;overflow:hidden;padding:0;background:var(--red);color:#fff}
     .about-banner{position:absolute;top:4.5vh;left:3.55vw;width:92.9vw;height:54.1vh;overflow:visible;background:#eee}
     .about-banner-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 8%}
-    .about-banner-name{position:absolute;z-index:1;left:2.1%;bottom:-3vh;margin:0;color:var(--red);font:900 calc(142 * var(--about-u))/.84 Satoshi,Arial,sans-serif;letter-spacing:-.075em;white-space:nowrap}
+    .about-banner-name{position:absolute;z-index:1;left:2.1%;bottom:-1.3vh;margin:0;color:var(--red);font:900 calc(142 * var(--about-u))/.84 Satoshi,Arial,sans-serif;letter-spacing:-.075em;white-space:nowrap}
+    .about-banner-meta{position:absolute;left:0;right:0;bottom:-16px;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;color:#fff;font:600 max(8px,calc(9 * var(--about-u)))/1 Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+    .about-banner-meta span:nth-child(2){text-align:center}
+    .about-banner-meta span:last-child{text-align:right}
     .about-lower{position:absolute;top:calc(515 * var(--about-u));left:calc(70 * var(--about-u));right:calc(55 * var(--about-u));display:grid;grid-template-columns:1fr 1fr;gap:calc(80 * var(--about-u));align-items:start}
     .about-human{margin:calc(63 * var(--about-u)) 0 0;color:#fff;font:500 calc(80 * var(--about-u))/.98 "General Sans",Arial,sans-serif;letter-spacing:-.055em}
     .about-human-line{display:flex;align-items:baseline;gap:calc(34 * var(--about-u));white-space:nowrap}
     .about-human-line--second{display:block}
     .about-human-the{font:400 calc(91 * var(--about-u))/.7 Italianno,"Brush Script MT",cursive;letter-spacing:-.02em}
-    .about-copy{color:#fff;font:500 calc(24 * var(--about-u))/1.08 "General Sans",Arial,sans-serif;letter-spacing:-.015em}
-    .about-copy .about-meta{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 18px;margin:0 0 calc(17 * var(--about-u));font:600 clamp(12px,calc(14 * var(--about-u)),14px)/1.25 Inter,Arial,sans-serif;letter-spacing:.015em}
+    .about-copy{padding-top:calc(31 * var(--about-u));color:#fff;font:500 calc(24 * var(--about-u))/1.08 "General Sans",Arial,sans-serif;letter-spacing:-.015em}
     .about-copy p{margin:0 0 calc(22 * var(--about-u))}
     .about-copy .about-ps{margin-top:calc(26 * var(--about-u));font-style:italic;font-weight:500}
     .contact-section{position:relative;min-height:570px;padding:100px max(28px,calc((100vw - 1240px)/2)) 95px;background:#fff;color:#111}
@@ -101,12 +103,13 @@
       .nav-links{display:none}
       .about-section{height:auto;min-height:100svh;padding:16px 18px 36px;overflow:visible}
       .about-banner{position:relative;top:auto;left:auto;width:100%;height:55svh;min-height:280px;max-height:446px;margin-top:8px}
-      .about-banner-name{left:12px;bottom:-1vh;font-size:clamp(50px,12vw,92px);letter-spacing:-.075em}
+      .about-banner-name{left:12px;bottom:-.5vh;font-size:clamp(50px,12vw,92px);letter-spacing:-.075em}
+      .about-banner-meta{bottom:-14px;font-size:clamp(6px,1.5vw,8px);letter-spacing:.1em}
       .about-lower{position:relative;top:auto;left:auto;right:auto;grid-template-columns:1fr;gap:24px;margin:34px 0 0}
       .about-human{margin:0;font-size:clamp(52px,12vw,78px);line-height:.96}
       .about-human-line{gap:14px}
       .about-human-the{font-size:1.15em}
-      .about-copy{font-size:clamp(17px,4.2vw,21px);line-height:1.25}
+      .about-copy{padding-top:0;font-size:clamp(17px,4.2vw,21px);line-height:1.25}
       .about-meta{font-size:12px;margin-bottom:16px}
       .about-copy p{margin-bottom:18px}
       .contact-section{min-height:550px;padding:78px 22px 86px}
@@ -161,11 +164,11 @@
       <div class="about-banner">
         <img class="about-banner-image" src="assets/img/banner_aboutme.png" alt="Divy Yadav in a suit against a textured light backdrop" draggable="false">
         <p class="about-banner-name" aria-hidden="true">DIVY YADAV.</p>
+        <div class="about-banner-meta"><span>HUMAN BEHIND THE SCREEN</span><span>DIVY YADAV</span><span>2008 - PRESENT</span></div>
       </div>
       <div class="about-lower">
         <h2 class="about-human" id="about-title"><span class="about-human-line">About <i class="about-human-the">{the}</i></span><span class="about-human-line about-human-line--second">Human.</span></h2>
         <div class="about-copy">
-          <div class="about-meta"><span>The human behind the scenes — Divy Yadav</span><span>2008–present</span></div>
           <p>I'm a multidisciplinary creator exploring the intersection of technology, design and human expression. I enjoy building meaningful digital experiences, solving problems creatively and bringing ideas to life.</p>
           <p>Beyond my work, I'm driven by an endless curiosity for the world and everything it has to offer.</p>
           <p class="about-ps">---ps. [It’s okay if you don’t read this]</p>
