@@ -8,9 +8,11 @@
   <title>Divy Yadav</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900&f[]=general-sans@500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Italianno&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
   <script type="importmap">
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","opentype.js":"https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.module.js"}}
@@ -59,25 +61,19 @@
     .hero-ch{display:inline-block;will-change:transform,opacity,filter}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .gl{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:block;pointer-events:auto;outline:none}
-    .about-section{position:relative;z-index:4;isolation:isolate;min-height:100svh;overflow:hidden;padding:0;background:var(--red);color:#fff}
-    .about-code-bg{--code-x:50%;--code-y:50%;--code-strength:0;position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;color:#fff}
-    .about-code-layer{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2%;overflow:hidden;font:400 clamp(10px,.95vw,14px)/1.72 "DM Mono",monospace;letter-spacing:.045em;user-select:none}
-    .about-code-layer--base{opacity:.12}
-    .about-code-layer--glow{opacity:calc(var(--code-strength)*.3);-webkit-mask-image:radial-gradient(ellipse 250px 205px at var(--code-x) var(--code-y),#000 0%,rgba(0,0,0,.9) 35%,transparent 100%);mask-image:radial-gradient(ellipse 250px 205px at var(--code-x) var(--code-y),#000 0%,rgba(0,0,0,.9) 35%,transparent 100%)}
-    .about-code-column{height:100%;margin:0;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
-    .about-code-text--base{display:none}
-    .about-portrait{position:absolute;z-index:1;top:13.9%;right:6.95%;width:23.5%;height:72.5%;object-fit:cover;object-position:center 25%;user-select:none;-webkit-user-drag:none}
-    .about-layout{position:relative;z-index:2;display:block;width:100%;min-height:100svh;padding:0}
-    .about-introduction{position:absolute;top:4.9%;left:3.35%;width:61%;}
-    .about-introduction h2{margin:0 0 8.4%;color:#fff;font:700 clamp(88px,9.4vw,136px)/.82 August,Impact,sans-serif;letter-spacing:.012em;text-transform:uppercase;white-space:nowrap}
-    .about-biography{max-width:100%;margin:0;color:#fff;font:400 clamp(16px,1.48vw,21px)/1.3 "Space Grotesk",Arial,sans-serif;letter-spacing:.005em}
-    .about-thought{position:absolute;left:3.35%;top:61.5%;width:38.5%;padding-top:1.5%;border-top:1px solid rgba(255,255,255,.78)}
-    .thought-label{display:none}
-    .about-thought blockquote{margin:0;color:#fff}
-    .about-thought blockquote p{margin:0 0 7px;font:italic 500 clamp(16px,1.48vw,21px)/1.3 Inter,Arial,sans-serif;letter-spacing:.005em}
-    .about-thought blockquote p:first-child{font-family:"Space Grotesk",Arial,sans-serif}
-    .about-thought blockquote strong{font-weight:600}
-    .about-thought cite{display:block;margin-top:15px;color:#fff;font:italic 500 clamp(15px,1.35vw,19px)/1.3 Inter,Arial,sans-serif}
+    .about-section{--about-u:min(calc(100vw / 1440),calc(100svh / 825));position:relative;z-index:4;isolation:isolate;width:100%;height:100svh;min-height:620px;overflow:hidden;padding:0;background:var(--red);color:#fff}
+    .about-banner{position:absolute;top:calc(37 * var(--about-u));left:calc(51 * var(--about-u));width:calc(1338 * var(--about-u));height:calc(446 * var(--about-u));overflow:hidden;background:#eee}
+    .about-banner-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+    .about-banner-name{position:absolute;left:calc(28 * var(--about-u));bottom:calc(-2 * var(--about-u));margin:0;color:var(--red);font:900 calc(142 * var(--about-u))/.84 Satoshi,Arial,sans-serif;letter-spacing:-.075em;white-space:nowrap}
+    .about-lower{position:absolute;top:calc(515 * var(--about-u));left:calc(70 * var(--about-u));right:calc(55 * var(--about-u));display:grid;grid-template-columns:1fr 1fr;gap:calc(80 * var(--about-u));align-items:start}
+    .about-human{margin:calc(63 * var(--about-u)) 0 0;color:#fff;font:500 calc(80 * var(--about-u))/.98 "General Sans",Arial,sans-serif;letter-spacing:-.055em}
+    .about-human-line{display:flex;align-items:baseline;gap:calc(34 * var(--about-u));white-space:nowrap}
+    .about-human-line--second{display:block}
+    .about-human-the{font:400 calc(91 * var(--about-u))/.7 Italianno,"Brush Script MT",cursive;letter-spacing:-.02em}
+    .about-copy{color:#fff;font:500 calc(24 * var(--about-u))/1.08 "General Sans",Arial,sans-serif;letter-spacing:-.015em}
+    .about-meta{display:flex;justify-content:space-between;gap:18px;margin:0 0 calc(17 * var(--about-u));font:600 calc(14 * var(--about-u))/1.25 Inter,Arial,sans-serif;letter-spacing:.015em}
+    .about-copy p{margin:0 0 calc(22 * var(--about-u))}
+    .about-copy .about-ps{margin-top:calc(26 * var(--about-u));font-style:italic;font-weight:500}
     .contact-section{position:relative;min-height:570px;padding:100px max(28px,calc((100vw - 1240px)/2)) 95px;background:#fff;color:#111}
     .contact-content{padding:70px 0 60px;text-align:center}
     .contact-script{display:block;margin-bottom:10px;color:#26272c;font:400 clamp(36px,4vw,54px)/1.15 Lastoria,"Brush Script MT",cursive;transform:rotate(-3deg)}
@@ -103,16 +99,16 @@
       .hero-bio{max-width:62vw;font-size:10px}
       .scroll-cue{font-size:10px}
       .nav-links{display:none}
-      .about-section{min-height:100svh;padding:0}
-      .about-code-layer{grid-template-columns:repeat(2,minmax(0,1fr));gap:4%}
-      .about-portrait{width:40%;height:50%;top:8%;right:5%;object-position:center 20%}
-      .about-layout{min-height:100svh;padding:0}
-      .about-introduction{top:6%;left:5%;width:90%;padding-right:0}
-      .about-introduction h2{font-size:clamp(64px,15vw,96px);margin-bottom:5vh}
-      .about-biography{max-width:68%;font-size:clamp(14px,3.6vw,17px);line-height:1.32;text-shadow:0 1px 10px #000}
-      .about-thought{left:5%;top:auto;bottom:4%;width:84%;padding-top:14px}
-      .about-thought blockquote p{max-width:none;font-size:clamp(14px,3.6vw,17px);line-height:1.32;margin-bottom:7px;text-shadow:0 1px 10px #000}
-      .about-thought cite{margin-top:11px;font-size:14px}
+      .about-section{height:auto;min-height:100svh;padding:16px 18px 36px;overflow:visible}
+      .about-banner{position:relative;top:auto;left:auto;width:100%;height:55svh;min-height:280px;max-height:446px;margin-top:8px}
+      .about-banner-name{left:12px;bottom:-1px;font-size:clamp(50px,12vw,92px);letter-spacing:-.075em}
+      .about-lower{position:relative;top:auto;left:auto;right:auto;grid-template-columns:1fr;gap:24px;margin:34px 0 0}
+      .about-human{margin:0;font-size:clamp(52px,12vw,78px);line-height:.96}
+      .about-human-line{gap:14px}
+      .about-human-the{font-size:1.15em}
+      .about-copy{font-size:clamp(17px,4.2vw,21px);line-height:1.25}
+      .about-meta{font-size:12px;margin-bottom:16px}
+      .about-copy p{margin-bottom:18px}
       .contact-section{min-height:550px;padding:78px 22px 86px}
       .contact-content{padding:78px 0 50px}
       .contact-content h2{font-size:clamp(64px,16vw,100px)}
@@ -162,59 +158,18 @@
       </div>
     </section>
     <section class="about-section" id="about" aria-labelledby="about-title">
-      <div class="about-code-bg" aria-hidden="true">
-        <pre class="about-code-text about-code-text--base">const divy = {
-  curiosity: true,
-  interests: ["design", "words", "people", "code"],
-  practice: () =&gt; learn() &amp;&amp; create()
-};
-
-while (divy.curiosity) {
-  collectIdeas();
-  makeSomething();
-  keepBecoming();
-}
-
-01  0x44  0x49  0x56  0x59   /   iterate, observe, imagine
-02  function makeSense(ofEverything) { return explore(ofEverything); }
-03  [logic, instinct, story, art, pixels, possibility]
-04  if (idea) { sketch(); build(); share(); }
-05  const next = unknown =&gt; stayCurious(unknown);
-06  01001000  01000001  01001110  01000100  01010011
-
-const divy = {
-  curiosity: true,
-  interests: ["design", "words", "people", "code"],
-  practice: () =&gt; learn() &amp;&amp; create()
-};
-
-while (divy.curiosity) {
-  collectIdeas();
-  makeSomething();
-  keepBecoming();
-}
-
-01  0x44  0x49  0x56  0x59   /   iterate, observe, imagine
-02  function makeSense(ofEverything) { return explore(ofEverything); }
-03  [logic, instinct, story, art, pixels, possibility]
-04  if (idea) { sketch(); build(); share(); }
-05  const next = unknown =&gt; stayCurious(unknown);
-06  01001000  01000001  01001110  01000100  01010011</pre>
+      <div class="about-banner">
+        <img class="about-banner-image" src="assets/img/banner_aboutme.png" alt="Divy Yadav in a suit against a textured light backdrop" draggable="false">
+        <p class="about-banner-name" aria-hidden="true">DIVY YADAV.</p>
       </div>
-      <img class="about-portrait" src="assets/img/AboutMeBW.png" alt="" draggable="false">
-      <div class="about-layout">
-        <div class="about-introduction">
-          <h2 id="about-title">About Me</h2>
-          <p class="about-biography">I'm Divy Yadav, a developer, designer, writer and a curious human who has never been particularly good at sticking to just one thing. From building websites and digital experiences to writing poetry, creating art, and leading teams, I've always found myself somewhere between logic and imagination. I love turning ideas into something real, exploring the unexplored yet, and finding stories in the smallest moments. I don't believe in limiting myself to a single title or passion. I'm just someone with too many interests, a head full of ideas, and an endless desire to create, learn, and experience everything life has to offer.</p>
+      <div class="about-lower">
+        <h2 class="about-human" id="about-title"><span class="about-human-line">About <i class="about-human-the">{the}</i></span><span class="about-human-line about-human-line--second">Human.</span></h2>
+        <div class="about-copy">
+          <div class="about-meta"><span>The human behind the scenes — Divy Yadav</span><span>2008–present</span></div>
+          <p>I'm a multidisciplinary creator exploring the intersection of technology, design and human expression. I enjoy building meaningful digital experiences, solving problems creatively and bringing ideas to life.</p>
+          <p>Beyond my work, I'm driven by an endless curiosity for the world and everything it has to offer.</p>
+          <p class="about-ps">---ps. [It’s okay if you don’t read this]</p>
         </div>
-        <aside class="about-thought">
-          <blockquote>
-            <p>I don't want to spend my life becoming just one thing.</p>
-            <p>There is too much to learn, too much to create, and too much of the world left to discover.</p>
-            <p><strong>Not there yet. Becoming.</strong></p>
-          </blockquote>
-          <cite>— Divy Yadav [It's okay if you don't read it]</cite>
-        </aside>
       </div>
     </section>
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
@@ -459,50 +414,6 @@ while (divy.curiosity) {
       window.__scrollTrigger=pinTrigger;
     }
 
-    function initAboutCode(){
-      const section=document.querySelector(".about-section");
-      const background=section?.querySelector(".about-code-bg");
-      const base=background?.querySelector(".about-code-text--base");
-      if(!section||!background||!base)return;
-      const source=base.textContent.trim();
-      const makeLayer=kind=>{
-        const layer=document.createElement("div");
-        layer.className=`about-code-layer about-code-layer--${kind}`;
-        for(let i=0;i<3;i++){
-          const column=document.createElement("pre");
-          column.className="about-code-column";
-          column.textContent=Array(5).fill(source).join("\n\n");
-          layer.append(column);
-        }
-        return layer;
-      };
-      background.replaceChildren(makeLayer("base"),makeLayer("glow"));
-      if(!matchMedia("(hover: hover) and (pointer: fine)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-      const point={x:50,y:50,targetX:50,targetY:50,strength:0,targetStrength:0};
-      let frame=0,last=0;
-      const animate=now=>{
-        const dt=Math.min(.05,(now-last)/1000||1/60);last=now;
-        const ease=1-Math.exp(-dt*14);
-        point.x+=(point.targetX-point.x)*ease;
-        point.y+=(point.targetY-point.y)*ease;
-        point.strength+=(point.targetStrength-point.strength)*ease;
-        background.style.setProperty("--code-x",`${point.x.toFixed(2)}%`);
-        background.style.setProperty("--code-y",`${point.y.toFixed(2)}%`);
-        background.style.setProperty("--code-strength",point.strength.toFixed(3));
-        const moving=Math.abs(point.x-point.targetX)>.05||Math.abs(point.y-point.targetY)>.05||Math.abs(point.strength-point.targetStrength)>.005;
-        if(moving)frame=requestAnimationFrame(animate);else{frame=0}
-      };
-      const start=()=>{if(!frame){last=performance.now();frame=requestAnimationFrame(animate)}};
-      section.addEventListener("pointermove",event=>{
-        const rect=section.getBoundingClientRect();
-        point.targetX=((event.clientX-rect.left)/rect.width)*100;
-        point.targetY=((event.clientY-rect.top)/rect.height)*100;
-        point.targetStrength=1;
-        start();
-      },{passive:true});
-      section.addEventListener("pointerleave",()=>{point.targetStrength=0;start()},{passive:true});
-    }
-
     function intro(){
       const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
       const chars=[...document.querySelectorAll(".letters")];
@@ -543,7 +454,7 @@ while (divy.curiosity) {
 
     const imagesReady=new Promise(resolve=>{const image=new Image();image.onload=resolve;image.onerror=resolve;image.src="assets/img/portrait.JPG"});
     Promise.all([document.fonts.ready,imagesReady]).then(async()=>{
-      layout();initAboutCode();createTriggers();ScrollTrigger?.refresh?.();
+      layout();createTriggers();ScrollTrigger?.refresh?.();
       await playSignatureIntro();
       intro();
       window.addEventListener("resize",()=>{layout();if(window.ScrollTrigger)ScrollTrigger.refresh()},{passive:true});
