@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://api.fontshare.com">
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900&f[]=general-sans@500&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,900&f[]=general-sans@500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Italianno&display=swap" rel="stylesheet">
@@ -82,6 +82,30 @@
     .about-copy p{margin:0 0 calc(22 * var(--about-u))}
     .about-copy .about-ps{margin-top:calc(26 * var(--about-u));font-style:italic;font-weight:500}
     .about-word{display:inline-block;opacity:1}
+    .mind-of-many{position:relative;z-index:5;width:100%;height:100svh;min-height:620px;overflow:hidden;isolation:isolate;background:#f1e5d0;color:#a60721}
+    .mom-shell{height:100%;min-height:inherit;padding:20px;display:flex;flex-direction:column}
+    .mom-header{height:80px;flex:0 0 80px;display:flex;justify-content:space-between;align-items:flex-start;padding-top:6px;margin-right:14px;border-bottom:1px solid #a60721}
+    .mom-kicker,.mom-current,.mom-footer{margin:0;font:600 clamp(10px,.98vw,14.12px)/1 Inter,Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase}
+    .mom-current{margin-right:0;text-align:right}
+    .mom-rows{display:flex;flex:1;min-height:0;flex-direction:column;margin-right:14px}
+    .mom-list-root{position:relative;display:block;flex:1;width:100%;height:100%;min-height:0}
+    .mom-list{display:flex;width:100%;height:100%;flex-direction:column;margin:0;padding:0;list-style:none}
+    .mom-list-item{display:flex;flex:1;min-height:0}
+    .mom-list-item:last-child .mom-row{border-bottom:0}
+    .mom-row{display:grid;flex:1;min-height:0;width:100%;grid-template-columns:25.2% 1fr;align-items:center;padding:0;border:0;border-bottom:1px solid #a60721;background:transparent;color:inherit;text-align:left;cursor:pointer}
+    .mom-number,.mom-name{position:relative;z-index:1;display:inline-block;transition:color .25s ease,transform .25s ease}
+    .mom-row:hover .mom-number,.mom-row:hover .mom-name,.mom-row.is-hover .mom-number,.mom-row.is-hover .mom-name{color:#d45a70;transform:translateX(3px)}
+    .mom-row:focus-visible .mom-number,.mom-row:focus-visible .mom-name{color:#d45a70}
+    .mom-row:focus-visible{outline:1px solid #a60721;outline-offset:-3px}
+    .mom-number{margin-left:clamp(24px,4.58vw,66px);font:500 clamp(44px,5.785vw,83.3px)/1 Satoshi,Arial,sans-serif;letter-spacing:-.035em}
+    .mom-name{font:500 clamp(44px,5.785vw,83.3px)/1 Satoshi,Arial,sans-serif;letter-spacing:-.035em;white-space:nowrap}
+    .mom-footer{height:36px;flex:0 0 36px;display:flex;align-items:flex-end;justify-content:space-between;margin-right:14px;padding-bottom:10px}
+    .mom-footer p{margin:0}
+    .mom-count{margin-right:24px}
+    .mom-preview-layer{position:absolute;z-index:2;inset:0;overflow:hidden;pointer-events:none}
+    .mom-preview{position:absolute;z-index:2;overflow:hidden;width:var(--mom-preview-size,300px);height:var(--mom-preview-size,300px);transform-origin:center;will-change:transform,opacity}
+    .mom-preview--fixed{top:50%;right:24px;translate:0 -50%}
+    .mom-preview-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
     .contact-section{position:relative;min-height:570px;padding:100px max(28px,calc((100vw - 1240px)/2)) 95px;background:#fff;color:#111}
     .contact-content{padding:70px 0 60px;text-align:center}
     .contact-script{display:block;margin-bottom:10px;color:#26272c;font:400 clamp(36px,4vw,54px)/1.15 Lastoria,"Brush Script MT",cursive;transform:rotate(-3deg)}
@@ -120,6 +144,17 @@
       .about-copy{padding-top:0;font-size:clamp(17px,4.2vw,21px);line-height:1.25}
       .about-meta{font-size:12px;margin-bottom:16px}
       .about-copy p{margin-bottom:18px}
+      .mind-of-many{height:100svh;min-height:620px}
+      .mom-shell{padding:16px}
+      .mom-header{height:62px;flex-basis:62px;margin-right:0;padding-top:4px}
+      .mom-kicker,.mom-current,.mom-footer{font-size:clamp(8px,.98vw,11px);letter-spacing:.22em}
+      .mom-current{margin-right:4px}
+      .mom-rows,.mom-footer{margin-right:0}
+      .mom-row{grid-template-columns:25% 1fr}
+      .mom-number{margin-left:clamp(4px,2vw,12px);font-size:clamp(24px,7.2vw,52px)}
+      .mom-name{font-size:clamp(20px,6.3vw,48px);letter-spacing:-.045em}
+      .mom-footer{height:48px;flex-basis:48px;padding-bottom:6px}
+      .mom-count{margin-right:4px}
       .contact-section{min-height:550px;padding:78px 22px 86px}
       .contact-content{padding:78px 0 50px}
       .contact-content h2{font-size:clamp(64px,16vw,100px)}
@@ -186,6 +221,23 @@
         </div>
       </div>
     </section>
+    <section class="mind-of-many" id="mind-of-many-interests" aria-labelledby="mind-of-many-title">
+      <div class="mom-shell">
+        <header class="mom-header">
+          <h2 class="mom-kicker" id="mind-of-many-title">A MIND OF MANY INTERESTS</h2>
+          <p class="mom-current" aria-live="polite">[EXPLORER]</p>
+        </header>
+        <div class="mom-rows" role="group" aria-label="Six disciplines">
+          <button class="mom-row" type="button" data-role="DEVELOPER" aria-pressed="true" aria-label="01 The Developer"><span class="mom-number" aria-hidden="true">01</span><span class="mom-name">THE DEVELOPER</span></button>
+          <button class="mom-row" type="button" data-role="DESIGNER" aria-pressed="false" aria-label="02 The Designer"><span class="mom-number" aria-hidden="true">02</span><span class="mom-name">THE DESIGNER</span></button>
+          <button class="mom-row" type="button" data-role="WRITER" aria-pressed="false" aria-label="03 The Writer"><span class="mom-number" aria-hidden="true">03</span><span class="mom-name">THE WRITER</span></button>
+          <button class="mom-row" type="button" data-role="EXPLORER" aria-pressed="false" aria-label="04 The Explorer"><span class="mom-number" aria-hidden="true">04</span><span class="mom-name">THE EXPLORER</span></button>
+          <button class="mom-row" type="button" data-role="ENTREPRENEUR" aria-pressed="false" aria-label="05 The Entrepreneur"><span class="mom-number" aria-hidden="true">05</span><span class="mom-name">THE ENTREPRENEUR</span></button>
+          <button class="mom-row" type="button" data-role="CREATOR" aria-pressed="false" aria-label="06 The Creator"><span class="mom-number" aria-hidden="true">06</span><span class="mom-name">THE CREATOR</span></button>
+        </div>
+        <footer class="mom-footer"><p>DIFFERENT DISCIPLINES. ONE CURIOSITY.</p><p class="mom-count" aria-live="polite">01/06</p></footer>
+      </div>
+    </section>
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
       <div class="contact-content">
         <span class="contact-script">Have a thought?</span>
@@ -198,6 +250,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script type="module">
+    import React from "react";
+    import { createRoot } from "react-dom/client";
+    import HoverImageList from "./src/components/ui/smoothui/hover-image-list/index.tsx";
     import * as THREE from "three";
     import opentype from "opentype.js";
 
@@ -569,6 +624,34 @@
       );
       return tl;
     }
+
+    function initMindInterestList(){
+      const section=document.querySelector(".mind-of-many");
+      const list=section?.querySelector(".mom-rows");
+      if(!section||!list)return;
+      const label=section.querySelector(".mom-current");
+      const count=section.querySelector(".mom-count");
+      const artwork=[
+        {id:"DEVELOPER",title:"THE DEVELOPER",alt:"Developer portfolio work",image:"assets/img/hover/developer.jpg"},
+        {id:"DESIGNER",title:"THE DESIGNER",alt:"Design portfolio work",image:"assets/img/hover/designer.png"},
+        {id:"WRITER",title:"THE WRITER",alt:"Writing and poetry work",image:"assets/img/hover/writer.webp"},
+        {id:"EXPLORER",title:"THE EXPLORER",alt:"Travel and exploration photography",image:"assets/img/hover/explorer.jpeg"},
+        {id:"ENTREPRENEUR",title:"THE ENTREPRENEUR",alt:"Entrepreneurship project work",image:"assets/img/hover/entrepreneur.jpeg"},
+        {id:"CREATOR",title:"THE CREATOR",alt:"Creative project work",image:"assets/img/hover/creator.png"}
+      ];
+      list.replaceChildren();
+      createRoot(list).render(React.createElement(HoverImageList,{
+        items:artwork,
+        imageSize:Math.min(320,Math.max(220,Math.round(innerWidth*.22))),
+        onActiveChange:item=>{label.textContent=`[${item.id}]`},
+        onSelect:(item,index)=>{
+          label.textContent=`[${item.id}]`;
+          count.textContent=`${String(index+1).padStart(2,"0")}/06`;
+        }
+      }));
+    }
+
+    initMindInterestList();
 
     function createTriggers(){
       if(!window.gsap||!window.ScrollTrigger){console.error("GSAP / ScrollTrigger failed to load.");return}
