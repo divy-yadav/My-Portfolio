@@ -63,12 +63,13 @@
     .gl{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:block;pointer-events:auto;outline:none}
     .about-section{--about-u:min(calc(100vw / 1440),calc(100svh / 825));position:relative;z-index:4;isolation:isolate;width:100%;height:100svh;min-height:620px;overflow:hidden;padding:0;background:var(--red);color:#fff}
     .about-pattern{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background-image:radial-gradient(circle,rgba(255,255,255,.8) .65px,transparent .9px);background-size:44px 44px;mix-blend-mode:screen}
-    .about-banner{position:absolute;top:4.5vh;left:3.55vw;width:92.9vw;height:54.1vh;overflow:visible;background:#eee}
-    .about-banner-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 8%;clip-path:inset(0);transform-origin:center 42%;will-change:clip-path,transform}
+    .about-banner{position:absolute;top:4.5vh;left:3.55vw;width:92.9vw;height:54.1vh;overflow:visible;background:transparent}
+    .about-banner-backdrop{position:absolute;inset:0;z-index:0;background:#eee;transform-origin:center 42%;will-change:transform}
+    .about-banner-image{position:absolute;z-index:1;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 8%;clip-path:inset(0);transform-origin:center 42%;will-change:clip-path,transform}
     .about-gl{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;opacity:0;pointer-events:none;clip-path:inset(100% 0% 0% 0%);will-change:clip-path,opacity}
     .about-banner-name{position:absolute;z-index:1;left:2.1%;bottom:calc(-1.3vh - 5px);margin:0;color:var(--red);font:900 calc(142 * var(--about-u))/.84 Satoshi,Arial,sans-serif;letter-spacing:-.075em;white-space:nowrap;will-change:clip-path,transform}
     .about-name-velocity{display:block;transform-origin:center center;will-change:transform}
-    .about-banner-meta{position:absolute;z-index:2;left:0;right:0;bottom:-16px;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;color:#fff;font:600 max(9px,calc(14.1 * var(--about-u)))/1 Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+    .about-banner-meta{position:absolute;z-index:2;left:0;right:0;bottom:-21px;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;color:#fff;font:600 max(9px,calc(14.1 * var(--about-u)))/1 Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
     .about-banner-meta span:nth-child(2){text-align:center}
     .about-banner-meta span:last-child{text-align:right}
     .about-lower{position:absolute;z-index:2;top:calc(515 * var(--about-u));left:calc(70 * var(--about-u));right:calc(55 * var(--about-u));display:grid;grid-template-columns:1fr 1fr;gap:calc(80 * var(--about-u));align-items:start}
@@ -110,7 +111,7 @@
       .about-pattern{position:absolute;inset:0}
       .about-banner{position:relative;top:auto;left:auto;width:100%;height:55svh;min-height:280px;max-height:446px;margin-top:8px}
       .about-banner-name{left:12px;bottom:calc(-.5vh - 5px);font-size:clamp(50px,12vw,92px);letter-spacing:-.075em}
-      .about-banner-meta{bottom:-14px;font-size:clamp(8px,1.7vw,14.1px);letter-spacing:.1em}
+      .about-banner-meta{bottom:-19px;font-size:clamp(8px,1.7vw,14.1px);letter-spacing:.1em}
       .about-lower{position:relative;top:auto;left:auto;right:auto;grid-template-columns:1fr;gap:24px;margin:34px 0 0}
       .about-human{margin:0;font-size:clamp(52px,12vw,78px);line-height:.96}
       .about-line-mask{line-height:.96}
@@ -170,6 +171,7 @@
     <section class="about-section" id="about" aria-labelledby="about-title">
       <div class="about-pattern" aria-hidden="true"></div>
       <div class="about-banner">
+        <div class="about-banner-backdrop" aria-hidden="true"></div>
         <img class="about-banner-image" src="assets/img/banner_aboutme.png" alt="Divy Yadav in a suit against a textured light backdrop" draggable="false">
         <canvas class="about-gl" aria-hidden="true"></canvas>
         <p class="about-banner-name" aria-hidden="true"><span class="about-name-velocity">DIVY YADAV.</span></p>
@@ -499,8 +501,8 @@
       const about=document.querySelector(".about-section");
       if(!about)return;
       const image=about.querySelector(".about-banner-image");
+      const bannerBackdrop=about.querySelector(".about-banner-backdrop");
       const name=about.querySelector(".about-banner-name");
-      const velocityName=about.querySelector(".about-name-velocity");
       const pattern=about.querySelector(".about-pattern");
       const captions=[...about.querySelectorAll(".about-banner-meta span")];
       const headingLines=[...about.querySelectorAll(".about-human-line")];
@@ -511,25 +513,17 @@
       const footnote=[...about.querySelectorAll(".about-ps .about-word")];
       const warp={strength:.006,time:0};
 
-      const skewName=gsap.quickTo(velocityName,"skewX",{duration:.24,ease:"power2.out"});
-      const stretchName=gsap.quickTo(velocityName,"scaleX",{duration:.24,ease:"power2.out"});
       const tl=gsap.timeline({
         defaults:{ease:"none"},
         scrollTrigger:{
           trigger:about,
           start:shouldPin?"top top":"top 82%",
-          end:()=>shouldPin?`+=${innerHeight*1.75}`:"bottom 18%",
+          end:()=>shouldPin?`+=${innerHeight*.85}`:"bottom 18%",
           pin:shouldPin?about:false,
           pinSpacing:shouldPin,
           anticipatePin:shouldPin?1:0,
           scrub:.7,
           invalidateOnRefresh:true,
-          onUpdate:(self)=>{
-            const velocity=self.getVelocity();
-            skewName(clamp(-3,3,velocity/850));
-            stretchName(1+Math.min(.018,Math.abs(velocity)/85000));
-          },
-          onScrubComplete:()=>{skewName(0);stretchName(1)}
         }
       });
 
@@ -539,15 +533,8 @@
 
       // Reveal the original banner from its lower edge; the temporary shader
       // displacement decays to zero as the crop finishes opening.
-      tl.fromTo(image,
-        {clipPath:"inset(100% 0% 0% 0%)",scale:1.1,y:12},
-        {clipPath:"inset(0% 0% 0% 0%)",scale:1,y:0,duration:.2},
-        .15
-      );
       tl.fromTo(aboutWarp.canvas,{clipPath:"inset(100% 0% 0% 0%)",autoAlpha:0},{clipPath:"inset(0% 0% 0% 0%)",autoAlpha:1,duration:.2},.15);
       tl.fromTo(warp,{strength:.006,time:0},{strength:0,time:2,duration:.2,onUpdate:()=>aboutWarp.update(warp.strength,warp.time)},.15);
-      tl.to(image,{y:-9,duration:.35},.35);
-      tl.to(image,{y:0,duration:.2},.7);
       tl.to(aboutWarp.canvas,{autoAlpha:0,duration:.04,ease:"power2.out"},.31);
 
       // Lift the display name through its own crop; only its inner wordmark
@@ -567,10 +554,19 @@
       tl.fromTo(footnote,{opacity:.78,y:5},{opacity:1,y:0,duration:.055,stagger:{each:.002},ease:"power2.out"},.91);
 
       // Leave the composition pixel-stable at the end of the pin.
-      tl.to(image,{scale:1,y:0,duration:.1,ease:"none"},.9);
       tl.to(name,{y:0,duration:.1,ease:"none"},.9);
       tl.to(pattern,{opacity:.07,duration:.1},.9);
       window.__aboutTimeline=tl;
+      // Start revealing the banner as soon as the About section enters the
+      // viewport, so the photo is already arriving during the scroll into it.
+      gsap.fromTo(image,
+        {clipPath:"inset(100% 0% 0% 0%)",scale:1.1,y:12},
+        {clipPath:"inset(0% 0% 0% 0%)",scale:1,y:0,ease:"none",scrollTrigger:{trigger:about,start:"top bottom",end:"top top",scrub:.7,invalidateOnRefresh:true}}
+      );
+      gsap.fromTo(bannerBackdrop,
+        {scale:1.1},
+        {scale:1,ease:"none",scrollTrigger:{trigger:about,start:"top bottom",end:"top top",scrub:.7,invalidateOnRefresh:true}}
+      );
       return tl;
     }
 
