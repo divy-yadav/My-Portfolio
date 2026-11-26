@@ -1,0 +1,79 @@
+/* Keep the viewport as the scrolling ancestor of the sticky deck. */
+body:has(.work-deck-track) { overflow-x: clip; }
+#selected-work { isolation: isolate; }
+@media (prefers-reduced-motion: no-preference) {
+  #selected-work > .selected-work {
+    position: sticky;
+    top: 0;
+  }
+  #selected-work-deck {
+    position: relative;
+    z-index: 1;
+    margin-top: -20svh;
+  }
+}
+.work-deck-track {
+  position: relative;
+  height: calc(var(--card-count) * 110svh);
+}
+.work-deck-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+}
+.work-deck-cards {
+  position: relative;
+  width: min(94%, 1100px, 146svh);
+  aspect-ratio: 929 / 407;
+  margin-top: min(18svh, 150px);
+}
+.work-folder {
+  position: absolute;
+  inset: 0;
+  transform-origin: center top;
+}
+.work-folder-face {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: #f1e5d0;
+}
+.work-folder-rules { fill: none; stroke: #f1e5d0; stroke-width: 1; }
+.work-folder-heading {
+  font-family: "Work Satoshi", Satoshi, Arial, sans-serif;
+  font-weight: 900;
+}
+.work-folder-meta, .work-folder-tagline, .work-folder-footer {
+  font-family: "Folder Inter", Inter, Arial, sans-serif;
+  font-weight: 600;
+  letter-spacing: .35em;
+}
+.work-folder-meta, .work-folder-tagline { font-size: 12.12px; }
+.work-folder-tagline { font-style: italic; }
+.work-folder-footer { font-size: 10.12px; }
+@media (prefers-reduced-motion: reduce) {
+  .work-deck-track { background: #f1e5d0; }
+  .work-deck-track, .work-deck-stage, .work-deck-cards { height: auto; }
+  .work-deck-stage { position: relative; }
+  .work-deck-cards { display: grid; aspect-ratio: auto; gap: 24px; margin: 24px 0; }
+  .work-folder { position: relative; aspect-ratio: 929 / 407; transform: none !important; }
+}
+.work-folder-face { letter-spacing: normal; }
+@font-face {
+  font-family: "Folder Inter";
+  src: url("../../../assets/fonts/inter-600-normal.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Folder Inter";
+  src: url("../../../assets/fonts/inter-600-italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+}

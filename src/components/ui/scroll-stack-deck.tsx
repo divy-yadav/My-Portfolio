@@ -1,0 +1,155 @@
+// Adapted from the useLayouts Scroll Stack Deck registry component.
+import { useRef, type CSSProperties } from "react";
+import { motion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import developmentArt from "../../../assets/img/selectedworkdesign/01_development.png";
+import designingArt from "../../../assets/img/selectedworkdesign/02_designing.png";
+import contentArt from "../../../assets/img/selectedworkdesign/03_content_creation.png";
+import writingArt from "../../../assets/img/selectedworkdesign/04_writing.png";
+import ventureArt from "../../../assets/img/selectedworkdesign/05_entrepreneurship.png";
+import "./scroll-stack-deck.css";
+
+// Coordinates and type sizes are in the original 929 × 407 card frame.
+const projects = [
+  {
+    title: "Development", tab: "WEB", color: "#480006", image: developmentArt,
+    theme: "LOGIC / SYSTEM / INNOVATION", subjects: "WEB / SOFTWARE / APPLICATIONS / AI",
+    tagline: "TURNING LOGIC INTO POSSIBILITIES.", taglineX: 35,
+    size: 116.64, x: 29, lines: [["DEVELOP", 198, -0.83], ["MENT.", 313, -2.94]],
+  },
+  {
+    title: "Designing", tab: "DESIGN", color: "#70000F", image: designingArt,
+    theme: "FORM / FUNCTION / FEELING", subjects: "GRAPHICS / BRANDING / UI & UX / VISUAL IDENTITY",
+    tagline: "GIVING IMAGINATION A VISUAL LANGUAGE.", taglineX: 35,
+    size: 116.64, x: 29, lines: [["DESIGN", 198, -0.15], ["ING.", 313, 0]],
+  },
+  {
+    title: "Content Creation", tab: "CREATOR", color: "#AD0825", image: contentArt,
+    theme: "CAPTURE / CREATE / CONNECT", subjects: "FILM / EDITING / SOCIAL MEDIA / STORYTELLING",
+    tagline: "TURNING LIFE INTO SOMETHING WORTH REMEMBERING.", taglineX: 28,
+    size: 108.83, x: 17, lines: [["CONTENT", 194, 0], ["CREATION.", 301, -0.94]],
+  },
+  {
+    title: "Writing", tab: "WRITING", color: "#CB1528", image: writingArt,
+    theme: "THOUGHTS / WORDS / FEELINGS", subjects: "POETRY / LITERATURE / BOOKS / CREATIVE WRITING",
+    tagline: "FINDING WORDS FOR THE UNSPOKEN.", taglineX: 28,
+    size: 127.43, x: 31, lines: [["WRITING.", 257, 0]],
+  },
+  {
+    title: "Entrepreneurship", tab: "VENTURE", color: "#E52B32", image: ventureArt,
+    theme: "IMAGINE / BUILD / EVOLVE", subjects: "STARTUPS / PRODUCTS / BUSINESS / INNOVATION",
+    tagline: "FROM WHAT IF TO WHAT IS.", taglineX: 28,
+    size: 106.23, x: 25, lines: [["ENTREPRE", 194, 0], ["NEURSHIP.", 298, -1.56]],
+  },
+] as const;
+
+function buildCardKeyframes(index: number, totalCards: number) {
+  const steps: number[] = [];
+  const yValues: number[] = [];
+  const scaleValues: number[] = [];
+  const numTransitions = Math.max(totalCards - 1, 1);
+
+  for (let step = 0; step <= numTransitions; step++) {
+    const progress = step / numTransitions;
+    steps.push(progress);
+
+    if (step < index) {
+      yValues.push(900);
+      scaleValues.push(1);
+    } else if (step === index) {
+      yValues.push(0);
+      scaleValues.push(1);
+    } else {
+      const stackDepth = step - index;
+      yValues.push(-stackDepth * 48);
+      scaleValues.push(1 - stackDepth * 0.038);
+    }
+  }
+
+  if (index === 0) {
+    return {
+      steps,
+      y: yValues,
+      scale: scaleValues,
+    };
+  }
+
+  const entryStart = (index - 1) / numTransitions;
+  const entryEnd = index / numTransitions;
+  const fullSteps: number[] = [];
+  const fullY: number[] = [];
+  const fullScale: number[] = [];
+
+  for (let i = 0; i < steps.length; i++) {
+    if (steps[i] < entryStart) {
+      fullSteps.push(steps[i]);
+      fullY.push(900);
+      fullScale.push(1);
+    }
+  }
+
+  fullSteps.push(entryStart);
+  fullY.push(900);
+  fullScale.push(1);
+
+  for (let i = 0; i < steps.length; i++) {
+    if (steps[i] >= entryEnd) {
+      fullSteps.push(steps[i]);
+      fullY.push(yValues[i]);
+      fullScale.push(scaleValues[i]);
+    }
+  }
+
+  return {
+    steps: fullSteps,
+    y: fullY,
+    scale: fullScale,
+  };
+}
+
+function AnimatedCard({ index, progress }: { index: number; progress: MotionValue<number> }) {
+  const project = projects[index];
+  const frames = buildCardKeyframes(index, projects.length);
+  const y = useTransform(progress, frames.steps, frames.y);
+  const scale = useTransform(progress, frames.steps, frames.scale);
+  const number = String(index + 1).padStart(2, "0");
+
+  return (
+    <motion.article className="work-folder" aria-labelledby={`work-card-${index}`} style={{ y, scale, zIndex: index + 1 }}>
+      <svg className="work-folder-face" viewBox="0 0 929 407" role="img" aria-labelledby={`work-card-${index} work-card-desc-${index}`}>
+        <title id={`work-card-${index}`}>{number} · {project.title}</title>
+        <desc id={`work-card-desc-${index}`}>{project.tagline} {project.theme}. {project.subjects}.</desc>
+        <path fill={project.color} d="M0 7Q0 0 7 0H128Q135 0 135 7V31H922Q929 31 929 38V400Q929 407 922 407H7Q0 407 0 400Z" />
+        <path className="work-folder-rules" d="M0 30.5H135 M22 68.5H903 M22 371.5H903" />
+        <image href={project.image} x="593" y="65" width="308" height="308" />
+        <g className="work-folder-meta">
+          <text x="7" y="19" fontSize={index >= 2 ? 11.12 : undefined}>{number} • {project.tab}</text>
+          <text x="22" y="58">FIG. 0{number} / {project.title.toUpperCase()}</text>
+          <text x="905" y="58" textAnchor="end">{project.theme}</text>
+        </g>
+        <text className="work-folder-heading" fontSize={project.size}>
+          {project.lines.map(([word, baseline, tracking]) => <tspan key={word} x={project.x} y={baseline} letterSpacing={tracking}>{word}</tspan>)}
+        </text>
+        <text className="work-folder-tagline" x={project.taglineX} y={index < 2 ? 348 : 349}>{project.tagline}</text>
+        <g className="work-folder-footer">
+          <text x="23" y="389">{project.subjects}</text>
+          <text x="896" y="390" textAnchor="end">EXPLORE COLLECTION ↗</text>
+        </g>
+      </svg>
+    </motion.article>
+  );
+}
+
+export default function ScrollStackDeck() {
+  const track = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.15, restDelta: 0.0001 });
+  return (
+    <div className="work-deck-track" ref={track} style={{ "--card-count": projects.length } as CSSProperties}>
+      <div className="work-deck-stage">
+        <div className="work-deck-cards">
+          {projects.map((project, index) => <AnimatedCard key={project.image} index={index} progress={progress} />)}
+        </div>
+      </div>
+    </div>
+  );
+}

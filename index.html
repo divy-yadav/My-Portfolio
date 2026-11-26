@@ -91,7 +91,6 @@
     .mom-list-root{position:relative;display:block;flex:1;width:100%;height:100%;min-height:0}
     .mom-list{display:flex;width:100%;height:100%;flex-direction:column;margin:0;padding:0;list-style:none}
     .mom-list-item{display:flex;flex:1;min-height:0}
-    .mom-list-item:last-child .mom-row{border-bottom:0}
     .mom-row{display:grid;flex:1;min-height:0;width:100%;grid-template-columns:25.2% 1fr;align-items:center;padding:0;border:0;border-bottom:1px solid #a60721;background:transparent;color:inherit;text-align:left;cursor:pointer}
     .mom-number,.mom-name{position:relative;z-index:1;display:inline-block;transition:color .25s ease,transform .25s ease}
     .mom-row:hover .mom-number,.mom-row:hover .mom-name,.mom-row.is-hover .mom-number,.mom-row.is-hover .mom-name{color:#d45a70;transform:translateX(3px)}
@@ -106,6 +105,55 @@
     .mom-preview{position:absolute;z-index:2;overflow:hidden;width:var(--mom-preview-size,300px);height:var(--mom-preview-size,300px);transform-origin:center;will-change:transform,opacity}
     .mom-preview--fixed{top:50%;right:24px;translate:0 -50%}
     .mom-preview-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+    @font-face {
+      font-family: "Work Satoshi";
+      src: url("assets/fonts/satoshi-black.woff2") format("woff2");
+      font-weight: 900;
+      font-display: swap;
+    }
+    .selected-work {
+      border-top: 3px solid #a60721;
+      --work-unit: min(calc(100vw / 1440), calc(100svh / 825));
+      position: relative;
+      min-height: 100svh;
+      background: #f1e5d0;
+      color: #a60721;
+      font: 600 clamp(10px, calc(14.12 * var(--work-unit)), 20px)/1.2 Inter, Arial, sans-serif;
+      letter-spacing: .36em;
+    }
+    .selected-work-header, .selected-work-footer {
+      position: absolute;
+      left: 1.39%;
+      right: 2.08%;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1em;
+    }
+    .selected-work-header { top: 2.91%; }
+    .selected-work-footer { bottom: 2.42%; }
+    @media (min-width: 768px) {
+      .selected-work-footer span:nth-child(2) { position: absolute; left: 50%; translate: -50% 0; }
+    }
+    .selected-work-title {
+      position: absolute;
+      top: 18.18%;
+      left: 1.39%;
+      width: calc(1030 * var(--work-unit));
+      margin: 0;
+    }
+    .selected-work-title svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .selected-work-display { font-family: "Work Satoshi", Satoshi, Arial, sans-serif; font-weight: 900; letter-spacing: 0; fill: currentColor; }
+    .selected-work-outline { fill: none; stroke: currentColor; stroke-opacity: .5; stroke-width: 1.35; }
+    .selected-work-note { font: 600 14.12px Inter, Arial, sans-serif; fill: currentColor; }
+    @media (max-width: 767px) {
+      .selected-work { letter-spacing: .18em; }
+      .selected-work-header, .selected-work-footer { left: 16px; right: 16px; }
+      .selected-work-header span:last-child, .selected-work-footer span:last-child { text-align: right; }
+      .selected-work-title { left: 16px; width: calc(100% - 32px); }
+      .selected-work-footer span { flex: 1; }
+      .selected-work-footer span:nth-child(2) { text-align: center; }
+    }
     .contact-section{position:relative;min-height:570px;padding:100px max(28px,calc((100vw - 1240px)/2)) 95px;background:#fff;color:#111}
     .contact-content{padding:70px 0 60px;text-align:center}
     .contact-script{display:block;margin-bottom:10px;color:#26272c;font:400 clamp(36px,4vw,54px)/1.15 Lastoria,"Brush Script MT",cursive;transform:rotate(-3deg)}
@@ -238,6 +286,29 @@
         <footer class="mom-footer"><p>DIFFERENT DISCIPLINES. ONE CURIOSITY.</p><p class="mom-count" aria-live="polite">01/06</p></footer>
       </div>
     </section>
+    <section id="selected-work" aria-labelledby="selected-work-title">
+      <div class="selected-work">
+      <header class="selected-work-header">
+        <span>A COLLECTION OF THINGS I’VE MADE</span>
+        <span>THE CREATIVE INDEX</span>
+      </header>
+      <h2 class="selected-work-title" id="selected-work-title" aria-label="Selected. Work" aria-description="From thought to work.">
+        <svg viewBox="0 0 1030 390" aria-hidden="true" focusable="false">
+          <g class="selected-work-display">
+            <text x="0" y="155" font-size="192.17" textLength="1028" lengthAdjust="spacingAndGlyphs">SELECTED.</text>
+            <text class="selected-work-outline" x="0" y="380" font-size="268.77" textLength="874" lengthAdjust="spacingAndGlyphs">WORK</text>
+          </g>
+          <text class="selected-work-note" x="19" y="203" textLength="333" lengthAdjust="spacing">FROM THOUGHT TO WORK.</text>
+        </svg>
+      </h2>
+      <footer class="selected-work-footer">
+        <span>AN ONGOING COLLECTION</span>
+        <span>SCROLL TO BROWSE ↓</span>
+        <span>HOPE YOU LIKE IT :)</span>
+      </footer>
+      </div>
+      <div id="selected-work-deck"></div>
+    </section>
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
       <div class="contact-content">
         <span class="contact-script">Have a thought?</span>
@@ -253,6 +324,7 @@
     import React from "react";
     import { createRoot } from "react-dom/client";
     import HoverImageList from "./src/components/ui/smoothui/hover-image-list/index.tsx";
+    import ScrollStackDeck from "./src/components/ui/scroll-stack-deck.tsx";
     import * as THREE from "three";
     import opentype from "opentype.js";
 
@@ -643,7 +715,10 @@
       createRoot(list).render(React.createElement(HoverImageList,{
         items:artwork,
         imageSize:Math.min(320,Math.max(220,Math.round(innerWidth*.22))),
-        onActiveChange:item=>{label.textContent=`[${item.id}]`},
+        onActiveChange:(item,index)=>{
+          label.textContent=`[${item.id}]`;
+          count.textContent=`${String(index+1).padStart(2,"0")}/06`;
+        },
         onSelect:(item,index)=>{
           label.textContent=`[${item.id}]`;
           count.textContent=`${String(index+1).padStart(2,"0")}/06`;
@@ -652,6 +727,7 @@
     }
 
     initMindInterestList();
+    createRoot(document.getElementById("selected-work-deck")).render(React.createElement(ScrollStackDeck));
 
     function createTriggers(){
       if(!window.gsap||!window.ScrollTrigger){console.error("GSAP / ScrollTrigger failed to load.");return}
