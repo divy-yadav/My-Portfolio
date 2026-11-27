@@ -17,6 +17,7 @@
   <script type="importmap">
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","opentype.js":"https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.module.js"}}
   </script>
+  <link rel="stylesheet" href="./src/inside-my-mind.css">
   <style>
     @font-face{font-family:Lastoria;src:url("assets/fonts/LastoriaBoldRegular.otf") format("opentype");font-display:swap}
     @font-face{font-family:Bebas;src:url("assets/fonts/bebas-neue-latin.woff2") format("woff2");font-display:swap}
@@ -309,6 +310,30 @@
       </div>
       <div id="selected-work-deck"></div>
     </section>
+    <section class="mental-desktop" id="inside-my-mind" aria-labelledby="mental-title">
+      <div class="mental-rail mental-rail-top">
+        <span>BEYOND THE SCREEN</span><span>THE MENTAL DESKTOP</span><span>SYSTEM ONLINE</span>
+      </div>
+      <div class="mental-board">
+        <p class="mental-label mental-label-nw">SENSE THE ADHD</p>
+        <p class="mental-label mental-label-ne">UNORGANIZED BY DESIGN.</p>
+        <div class="mental-type">
+          <h2 id="mental-title" aria-label="Inside my mind.">
+            <svg viewBox="0 0 1440 375" aria-hidden="true" focusable="false">
+              <text x="377" y="180">INSIDE</text>
+              <text x="222" y="357">MY MIND.</text>
+            </svg>
+          </h2>
+          <p>IT’S A LITTLE CHAOTIC IN HERE.</p>
+        </div>
+        <div class="mental-objects" id="mental-objects" aria-hidden="true"></div>
+        <p class="mental-label mental-label-sw">ALWAYS CURIOUS<br>RARELY IDLE.</p>
+        <p class="mental-label mental-label-se">CAPACITY: QUESTIONABLE<br>OPEN TABS: TOO MANY</p>
+      </div>
+      <div class="mental-rail mental-rail-bottom">
+        <span>MOVE YOUR CURSOR TO EXPLORE</span><span>MIND.OS / V.01</span><span>STILL IN BETA.</span>
+      </div>
+    </section>
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
       <div class="contact-content">
         <span class="contact-script">Have a thought?</span>
@@ -324,6 +349,7 @@
     import React from "react";
     import { createRoot } from "react-dom/client";
     import HoverImageList from "./src/components/ui/smoothui/hover-image-list/index.tsx";
+    import MindObjects from "./src/components/inside-my-mind/MindObjects.jsx";
     import ScrollStackDeck from "./src/components/ui/scroll-stack-deck.tsx";
     import * as THREE from "three";
     import opentype from "opentype.js";
@@ -727,6 +753,7 @@
     }
 
     initMindInterestList();
+    createRoot(document.getElementById("mental-objects")).render(React.createElement(MindObjects));
     createRoot(document.getElementById("selected-work-deck")).render(React.createElement(ScrollStackDeck));
 
     function createTriggers(){

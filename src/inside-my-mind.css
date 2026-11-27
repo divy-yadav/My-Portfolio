@@ -1,0 +1,106 @@
+@font-face {
+  font-family: "Mind Satoshi";
+  src: url("../assets/fonts/satoshi-bold-italic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+.mental-desktop {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  height: 100svh;
+  min-height: 440px;
+  overflow: clip;
+  background: #f1e5d0;
+  color: #a60721;
+  font-family: "Folder Inter", Inter, Arial, sans-serif;
+  font-weight: 600;
+}
+.mental-rail, .mental-board {
+  --unit: min(calc(100cqw / 1440), calc(100svh / 825));
+}
+.mental-rail {
+  position: absolute;
+  left: 1.39%;
+  right: 2.36%;
+  height: 6.79%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  font-size: max(9px, calc(14.12 * var(--unit)));
+  line-height: 1.2;
+  letter-spacing: .35em;
+}
+.mental-rail span:nth-child(2) { text-align: center; }
+.mental-rail span:last-child { text-align: right; }
+.mental-rail-top { top: 0; border-bottom: 1px solid; padding-top: calc(8 * var(--unit)); }
+.mental-rail-bottom { bottom: 0; border-top: 1px solid; padding-left: calc(7 * var(--unit)); }
+.mental-board {
+  position: absolute;
+  inset: 6.79% 0;
+  overflow: clip;
+}
+.mental-type {
+  position: absolute;
+  width: calc(1440 * var(--unit));
+  left: 50%;
+  top: calc(50% - 224.5 * var(--unit));
+  transform: translateX(-50%);
+  text-align: center;
+}
+.mental-type h2, .mental-type p, .mental-label { margin: 0; }
+.mental-type svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mental-type text {
+  fill: currentColor;
+  font: 900 238.28px "Work Satoshi", Satoshi, Arial, sans-serif;
+  letter-spacing: -.13em;
+}
+.mental-type p {
+  margin-top: calc(6 * var(--unit));
+  font: italic 700 max(12px, calc(21.82 * var(--unit)))/1.2 "Mind Satoshi", Satoshi, Arial, sans-serif;
+}
+.mental-objects { position: absolute; inset: 0; pointer-events: none; }
+.mental-field { position: absolute; inset: 0; }
+.mental-anchor {
+  position: absolute;
+  translate: -50% -50%;
+}
+.mental-anchor img {
+  display: block;
+  width: 100%;
+  height: auto;
+  rotate: var(--angle);
+  user-select: none;
+}
+.mental-label {
+  --corner: calc(45 * var(--unit));
+  position: absolute;
+  z-index: 1;
+  font-size: max(9px, calc(14.12 * var(--unit)));
+  letter-spacing: .11em;
+  line-height: 1.2;
+}
+.mental-label::before {
+  content: "";
+  position: absolute;
+  width: var(--corner);
+  height: var(--corner);
+  pointer-events: none;
+}
+.mental-label-nw { top: 3%; left: 1.25%; padding: calc(15 * var(--unit)) 0 0 calc(8 * var(--unit)); }
+.mental-label-ne { top: 3.3%; right: 2.1%; padding: calc(13 * var(--unit)) calc(8 * var(--unit)) 0 0; }
+.mental-label-nw::before { top: 0; left: 0; border-left: 1px solid; border-top: 1px solid; }
+.mental-label-ne::before { top: 0; right: 0; border-right: 1px solid; border-top: 1px solid; }
+.mental-label-sw, .mental-label-se { bottom: 1.6%; padding-bottom: calc(52 * var(--unit)); }
+.mental-label-sw { left: 1.32%; padding-left: calc(65 * var(--unit)); }
+.mental-label-se { right: 2.3%; padding-right: calc(40 * var(--unit)); }
+.mental-label-sw::before { bottom: 0; left: 0; border-left: 1px solid; border-bottom: 1px solid; }
+.mental-label-se::before { bottom: 0; right: 0; border-right: 1px solid; border-bottom: 1px solid; }
+@media (max-width: 700px) {
+  .mental-rail { gap: 8px; letter-spacing: .14em; }
+  .mental-rail span:nth-child(2) { max-width: 13ch; }
+  .mental-board { --unit: calc(100cqw / 1440); }
+  .mental-label { letter-spacing: .11em; }
+}
