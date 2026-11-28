@@ -136,7 +136,6 @@ function App() {
         <nav className="nav-glass" aria-label="Main navigation">
           <a href="#about">About Me</a>
           <a href="#work">Work</a>
-          <a href="#contact">Contact</a>
         </nav>
       </header>
 
@@ -234,11 +233,6 @@ function App() {
         </div>
       </section>
 
-      <section className="contact-section content-section" id="contact">
-        <div className="section-meta"><span>CONTACT</span><span>03 / 03</span></div>
-        <div className="contact-content"><span className="contact-script">Have a thought?</span><h2>Let’s make<br /><em>something.</em></h2><a className="contact-button" href="mailto:">SAY HELLO <span>↗</span></a><p>Add your email address to the contact link when you’re ready.</p></div>
-        <footer className="site-footer"><span>DIVY YADAV</span><a href="#top">BACK TO TOP ↑</a></footer>
-      </section>
     </main>
   </>
 }

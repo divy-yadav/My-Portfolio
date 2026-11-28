@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://api.fontshare.com">
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,900&f[]=general-sans@500&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&f[]=general-sans@500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Italianno&display=swap" rel="stylesheet">
@@ -18,6 +18,7 @@
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","opentype.js":"https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.module.js"}}
   </script>
   <link rel="stylesheet" href="./src/inside-my-mind.css">
+  <link rel="stylesheet" href="./src/contact-footer.css">
   <style>
     @font-face{font-family:Lastoria;src:url("assets/fonts/LastoriaBoldRegular.otf") format("opentype");font-display:swap}
     @font-face{font-family:Bebas;src:url("assets/fonts/bebas-neue-latin.woff2") format("woff2");font-display:swap}
@@ -43,11 +44,12 @@
     .nav{position:absolute;top:15px;left:20px;right:20px;z-index:5;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none;text-transform:uppercase}
     .nav{opacity:0}
     .nav>*{pointer-events:auto}
-    .nav-links{position:absolute;top:4px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:15px;white-space:nowrap;font-size:15px;font-weight:500;letter-spacing:-.01em}
-    .nav-links a,.talk{transition:opacity .25s ease}
-    .nav-links a:hover,.talk:hover{opacity:.55}
+    .nav-links,.nav-contact{font:600 15px "Folder Inter",Inter,Arial,sans-serif;letter-spacing:-.01em}
+    .nav-links{position:absolute;top:4px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:15px;white-space:nowrap}
+    .nav-links a,.nav-contact{transition:opacity .25s ease}
+    .nav-links a:hover,.nav-contact:hover{opacity:.55}
+    .nav-contact{margin-top:4px}
     .nav-links .slash{opacity:.9}
-    .talk{margin-top:4px;font-size:15px;font-weight:600;letter-spacing:.12em;white-space:nowrap}
     .frame{position:absolute;left:50%;top:50%;width:calc(1440 * var(--u));height:calc(825 * var(--u));transform:translate(-50%,-50%);z-index:3;pointer-events:none}
     .line-top,.line-bottom{will-change:transform}
     .hero-line-top{position:absolute;left:calc(238 * var(--u));top:calc(211 * var(--u));display:flex;align-items:flex-start;gap:calc(36 * var(--u));z-index:3}
@@ -155,20 +157,12 @@
       .selected-work-footer span { flex: 1; }
       .selected-work-footer span:nth-child(2) { text-align: center; }
     }
-    .contact-section{position:relative;min-height:570px;padding:100px max(28px,calc((100vw - 1240px)/2)) 95px;background:#fff;color:#111}
-    .contact-content{padding:70px 0 60px;text-align:center}
-    .contact-script{display:block;margin-bottom:10px;color:#26272c;font:400 clamp(36px,4vw,54px)/1.15 Lastoria,"Brush Script MT",cursive;transform:rotate(-3deg)}
-    .contact-content h2{margin:0;color:#121317;font:650 clamp(70px,10vw,130px)/.89 "DM Sans",Arial,sans-serif;letter-spacing:-.08em}
-    .contact-content h2 em{display:inline-block;margin-top:8px;color:#3b82f6;font-family:Lastoria,"Brush Script MT",cursive;font-size:.72em;font-weight:400;font-style:normal;letter-spacing:-.05em;line-height:1.05}
-    .contact-button{display:inline-flex;align-items:center;gap:46px;margin-top:32px;padding:15px 20px;border-radius:999px;color:#fff;background:#15171b;font:10px "DM Mono",monospace;letter-spacing:.1em;transition:background .25s,transform .25s}
-    .contact-button:hover{background:#3b82f6;transform:translateY(-3px)}
-    .contact-button span{font-size:17px}
-    .site-footer{position:absolute;left:max(28px,calc((100vw - 1240px)/2));right:max(28px,calc((100vw - 1240px)/2));bottom:24px;display:flex;justify-content:space-between;color:#81858d;font:9px "DM Mono",monospace;letter-spacing:.06em}
     @media(max-width:767px){
       :root{--u:calc(100vw / 800)}
-      .nav-links{display:none}
-      .nav{top:15px;left:14px;right:14px}
-      .talk{font-size:13px}
+      .nav{top:15px;left:14px;right:14px;flex-wrap:wrap}
+      .nav-links{position:static;order:1;flex-basis:100%;justify-content:center;gap:clamp(6px,2vw,15px);transform:none;font-size:clamp(12px,3.5vw,15px)}
+      .nav-links a,.nav-contact{display:flex;align-items:center;min-height:44px}
+      .nav-contact{margin-top:0;font-size:14px}
       .frame{width:100vw;height:100svh;top:38%;transform:translate(-50%,-38%)}
       .hero-line-top{left:7vw;top:25vh;gap:2vw}
       .hero-headline{font-size:clamp(88px,18vw,144px)}
@@ -179,7 +173,6 @@
       .hero-foot{left:16px;right:16px;bottom:20px;gap:16px}
       .hero-bio{max-width:62vw;font-size:10px}
       .scroll-cue{font-size:10px}
-      .nav-links{display:none}
       .about-section{height:auto;min-height:100svh;padding:16px 18px 36px;overflow:visible}
       .about-pattern{position:absolute;inset:0}
       .about-banner{position:relative;top:auto;left:auto;width:100%;height:55svh;min-height:280px;max-height:446px;margin-top:8px}
@@ -204,11 +197,6 @@
       .mom-name{font-size:clamp(20px,6.3vw,48px);letter-spacing:-.045em}
       .mom-footer{height:48px;flex-basis:48px;padding-bottom:6px}
       .mom-count{margin-right:4px}
-      .contact-section{min-height:550px;padding:78px 22px 86px}
-      .contact-content{padding:78px 0 50px}
-      .contact-content h2{font-size:clamp(64px,16vw,100px)}
-      .contact-content h2 em{font-size:.74em}
-      .site-footer{left:22px;right:22px;font-size:8px}
     }
     @media(prefers-reduced-motion:reduce){.nav{opacity:1;transform:none!important}}
   </style>
@@ -226,12 +214,12 @@
           <nav class="nav" aria-label="Main navigation">
             <a class="logo" id="nav-signature" href="#top" aria-label="Divy Yadav"></a>
             <div class="nav-links">
-              <a href="#top">HOME</a><span class="slash">/</span>
-              <a href="#about">ABOUT</a><span class="slash">/</span>
-              <a href="#work">WORK</a><span class="slash">/</span>
-              <a href="#contact">CONTACT</a>
+              <a href="#top">HOME</a><span class="slash" aria-hidden="true">/</span>
+              <a href="#about">ABOUT</a><span class="slash" aria-hidden="true">/</span>
+              <a href="#mind-of-many-interests">INTERESTS</a><span class="slash" aria-hidden="true">/</span>
+              <a href="#selected-work">WORK</a>
             </div>
-            <a class="talk" href="#contact">LET'S TALK</a>
+            <a class="nav-contact" href="#contact">CONTACT</a>
           </nav>
           <div class="frame" aria-label="Divy Yadav introduction">
             <div class="hero-line-top line-top">
@@ -335,14 +323,97 @@
       </div>
     </section>
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="contact-content">
-        <span class="contact-script">Have a thought?</span>
-        <h2 id="contact-title">Let's make<br><em>something.</em></h2>
-        <a class="contact-button" href="mailto:">SAY HELLO <span aria-hidden="true">↗</span></a>
+      <div class="contact-topline">
+        <span>GET IN TOUCH</span>
+        <span>OPEN FOR COLLABORATIONS</span>
       </div>
-      <footer class="site-footer"><span>Divy Yadav</span><a href="#top">BACK TO TOP ↑</a></footer>
+      <h2 class="contact-title" id="contact-title" aria-label="Contact">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <text x="7" y="313">CONTACT</text>
+        </svg>
+      </h2>
+      <div class="contact-panel">
+        <div class="contact-intro">
+          <p class="contact-kicker">(01) / GOOD THINGS START HERE.</p>
+          <h3 class="contact-talk" aria-label="Let’s talk.">
+            <svg viewBox="0 0 380 286" aria-hidden="true" focusable="false">
+              <text x="0" y="132">LET’S</text>
+              <text x="0" y="281.68">TALK.</text>
+            </svg>
+          </h3>
+          <p>Open for freelance projects, brand collaborations and creative adventures.</p>
+        </div>
+        <form class="contact-form" data-recipient="work.divyadav@gmail.com" aria-label="Send a message">
+          <p class="contact-kicker">(02) / DROP ME A LINE.</p>
+          <div class="contact-field">
+            <label for="contact-name">YOUR NAME</label>
+            <input id="contact-name" name="name" autocomplete="name" required>
+          </div>
+          <div class="contact-field">
+            <label for="contact-email">YOUR EMAIL</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <fieldset class="contact-interests">
+            <legend>I’M INTERESTED IN</legend>
+            <div class="contact-interest-options">
+              <label><input type="radio" name="interest" value="Freelance"><span>Freelance</span></label>
+              <label><input type="radio" name="interest" value="Collaboration"><span>Collaboration</span></label>
+              <label><input type="radio" name="interest" value="Just saying hi"><span>Just saying hi</span></label>
+            </div>
+          </fieldset>
+          <div class="contact-field">
+            <label for="contact-message">YOUR MESSAGE</label>
+            <textarea id="contact-message" name="message" rows="1" required></textarea>
+          </div>
+          <button type="submit">SEND MESSAGE<span aria-hidden="true">↗</span></button>
+          <p class="contact-status" role="status" hidden></p>
+        </form>
+      </div>
     </section>
   </main>
+  <footer class="portfolio-footer">
+    <div class="footer-top footer-small">
+      <span>THE FINAL PAGE</span>
+      <a href="#top">BACK TO TOP <span aria-hidden="true">↑</span></a>
+    </div>
+    <div class="footer-columns">
+      <nav class="footer-explore" aria-labelledby="footer-explore">
+        <h2 id="footer-explore">EXPLORE</h2>
+        <ul>
+          <li><a href="#top">HOME</a></li>
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="#mind-of-many-interests">INTERESTS</a></li>
+          <li><a href="#selected-work">SELECTED WORK</a></li>
+          <li><a href="#contact">CONTACT</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-elsewhere" aria-labelledby="footer-elsewhere">
+        <h2 id="footer-elsewhere">ELSEWHERE</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/becoming.divy/">INSTAGRAM <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/in/divy-yadav/">LINKEDIN <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/divy-yadav">GITHUB <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <div class="footer-location">
+        <h2>INDEPENDENT &amp; CURIOUS</h2>
+        <p>Based in Indore, MP, India.<br>Available Worldwide.</p>
+      </div>
+    </div>
+    <div class="footer-wordmark">
+      <span class="footer-copyright">© 2026</span>
+      <svg viewBox="0 0 1440 220" preserveAspectRatio="none" role="img" aria-label="Divy Yadav">
+        <text x="28" y="212" aria-hidden="true">DIVY YADAV.</text>
+      </svg>
+      <canvas class="footer-halftone" aria-hidden="true"></canvas>
+    </div>
+    <div class="footer-bottom footer-small">
+      <span>DESIGNED &amp; DEVELOPED WITH A QUESTIONABLE SLEEP SCHEDULE</span>
+      <span>STILL BECOMING,</span>
+    </div>
+  </footer>
+  <script type="module" src="./src/contact-form.js"></script>
+  <script type="module" src="./src/footer-halftone.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script type="module">
@@ -787,7 +858,6 @@
       const aboutMotion=gsap.matchMedia();
       aboutMotion.add("(min-width: 768px)",()=>buildAboutSequence(true,aboutWarp));
       aboutMotion.add("(max-width: 767px)",()=>buildAboutSequence(false,aboutWarp));
-      gsap.fromTo(".contact-content",{y:36,autoAlpha:0},{y:0,autoAlpha:1,duration:.9,ease:"power3.out",scrollTrigger:{trigger:".contact-section",start:"top 75%",once:true}});
       window.__scrollTrigger=pinTrigger;
     }
 
