@@ -63,6 +63,8 @@ body:has(.work-deck-track) { overflow-x: clip; }
   .work-folder { position: relative; aspect-ratio: 929 / 407; transform: none !important; }
 }
 .work-folder-face { letter-spacing: normal; }
+.work-folder-link { position: absolute; inset: 0; clip-path: polygon(0 0, 14.54% 0, 14.54% 7.62%, 100% 7.62%, 100% 100%, 0 100%); }
+.work-folder-link:focus-visible { outline: 3px solid white; outline-offset: -4px; }
 @font-face {
   font-family: "Folder Inter";
   src: url("../../../assets/fonts/inter-600-normal.ttf") format("truetype");

@@ -10,6 +10,10 @@ export default defineConfig({
   resolve: { alias: { '@': resolve(currentDirectory, 'src') } },
   build: {
     rollupOptions: {
+      input: {
+        portfolio: resolve(currentDirectory, 'index.html'),
+        designing: resolve(currentDirectory, 'designing.html'),
+      },
       output: {
         manualChunks(id) {
           if (id.includes('/node_modules/three/')) return 'three'

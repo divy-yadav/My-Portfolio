@@ -135,6 +135,9 @@ function AnimatedCard({ index, progress }: { index: number; progress: MotionValu
           <text x="896" y="390" textAnchor="end">EXPLORE COLLECTION ↗</text>
         </g>
       </svg>
+      {project.title === "Designing" && (
+        <a className="work-folder-link" href="./designing.html" aria-label="Explore the Designing collection" />
+      )}
     </motion.article>
   );
 }
