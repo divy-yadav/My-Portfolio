@@ -138,6 +138,12 @@ function AnimatedCard({ index, progress }: { index: number; progress: MotionValu
       {project.title === "Designing" && (
         <a className="work-folder-link" href="./designing.html" aria-label="Explore the Designing collection" />
       )}
+      {project.title === "Content Creation" && (
+        <a className="work-folder-link" href="./content-creation.html" aria-label="Explore the Content Creation collection" />
+      )}
+      {project.title === "Writing" && (
+        <a className="work-folder-link" href="./writing.html" aria-label="Explore the Writing collection" />
+      )}
     </motion.article>
   );
 }

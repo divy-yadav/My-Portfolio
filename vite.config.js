@@ -13,6 +13,8 @@ export default defineConfig({
       input: {
         portfolio: resolve(currentDirectory, 'index.html'),
         designing: resolve(currentDirectory, 'designing.html'),
+        contentCreation: resolve(currentDirectory, 'content-creation.html'),
+        writing: resolve(currentDirectory, 'writing.html'),
       },
       output: {
         manualChunks(id) {
