@@ -262,7 +262,7 @@
     </section>
     <section class="about-section" id="about" aria-labelledby="about-title">
       <div class="about-pattern" aria-hidden="true"></div>
-      <div class="about-banner">
+      <div class="about-banner" data-scroll-surface="light">
         <div class="about-banner-backdrop" aria-hidden="true"></div>
         <img class="about-banner-image" src="assets/img/banner_aboutme.png" alt="Divy Yadav in a suit against a textured light backdrop" draggable="false">
         <canvas class="about-gl" aria-hidden="true"></canvas>
@@ -278,7 +278,7 @@
         </div>
       </div>
     </section>
-    <section class="mind-of-many" id="mind-of-many-interests" aria-labelledby="mind-of-many-title">
+    <section class="mind-of-many" data-scroll-surface="light" id="mind-of-many-interests" aria-labelledby="mind-of-many-title">
       <div class="mom-shell">
         <header class="mom-header">
           <h2 class="mom-kicker" id="mind-of-many-title">A MIND OF MANY INTERESTS</h2>
@@ -296,7 +296,7 @@
       </div>
     </section>
     <section id="selected-work" aria-labelledby="selected-work-title">
-      <div class="selected-work">
+      <div class="selected-work" data-scroll-surface="light">
       <header class="selected-work-header">
         <span>A COLLECTION OF THINGS I’VE MADE</span>
         <span>THE CREATIVE INDEX</span>
@@ -318,7 +318,7 @@
       </div>
       <div id="selected-work-deck"></div>
     </section>
-    <section class="mental-desktop" id="inside-my-mind" aria-labelledby="mental-title">
+    <section class="mental-desktop" data-scroll-surface="light" id="inside-my-mind" aria-labelledby="mental-title">
       <div class="mental-rail mental-rail-top">
         <span>BEYOND THE SCREEN</span><span>THE MENTAL DESKTOP</span><span>SYSTEM ONLINE</span>
       </div>
@@ -352,7 +352,7 @@
           <text x="7" y="313">CONTACT</text>
         </svg>
       </h2>
-      <div class="contact-panel">
+      <div class="contact-panel" data-scroll-surface="light">
         <div class="contact-intro">
           <p class="contact-kicker">(01) / GOOD THINGS START HERE.</p>
           <h3 class="contact-talk" aria-label="Let’s talk.">
@@ -941,6 +941,8 @@
     document.documentElement.classList.add("intro-active");
     startHero();
   </script>
+  <div id="scroll-progress"></div>
+  <script type="module" src="./src/scroll-progress.jsx"></script>
 </body>
 </html>
 

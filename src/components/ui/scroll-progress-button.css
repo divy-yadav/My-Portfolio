@@ -1,0 +1,94 @@
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-progress-button {
+  position: fixed;
+  z-index: 50;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: white;
+  visibility: hidden;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.scroll-progress-button[data-visible="false"] {
+  pointer-events: none;
+}
+
+.scroll-progress-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.scroll-progress-icon {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  transition: transform 180ms ease-out;
+}
+
+.scroll-progress-track {
+  opacity: 0.25;
+}
+
+.scroll-progress-ring {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.scroll-progress-arrow {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 180ms ease-out;
+}
+
+.scroll-progress-tooltip {
+  position: absolute;
+  right: calc(100% + 8px);
+  padding: 4px 6px;
+  border-radius: 3px;
+  background: #200009;
+  color: white;
+  opacity: 0;
+  font: 600 11px/1.2 Inter, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  transition: opacity 150ms ease-out;
+}
+
+.scroll-progress-button:focus-visible .scroll-progress-tooltip {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .scroll-progress-button:hover .scroll-progress-tooltip { opacity: 1; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .scroll-progress-button:hover .scroll-progress-icon { transform: scale(1.06); }
+  .scroll-progress-button:hover .scroll-progress-arrow { transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress-button .scroll-progress-icon,
+  .scroll-progress-button .scroll-progress-arrow,
+  .scroll-progress-tooltip {
+    transition: none;
+  }
+}

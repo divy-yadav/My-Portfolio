@@ -102,7 +102,3 @@ body { margin: 0; background: #a60721; color: white; }
   .book-spine, .book-leaf { transition: none; }
   .mobile-leaf:not(.closed) { animation: none; }
 }
-.reading-view{width:min(90vw,42rem);text-align:center;margin:1rem auto 2rem;font:600 14px Inter,Arial,sans-serif}
-.reading-view summary{cursor:pointer;text-decoration:underline;padding:.7em}
-.reading-view article{text-align:left;padding:1.5rem;background:#f8f4ec;color:#292522;font:18px/1.55 Georgia,serif}
-.reading-view article p{white-space:pre-wrap}

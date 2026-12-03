@@ -60,9 +60,6 @@ const pages = [
 if (pages.length % 2 === 0) pages.push(<div />);
 pages.push(<div className="back-cover">Divy Yadav</div>);
 
-createRoot(document.getElementById("writing-book")!).render(<>
+createRoot(document.getElementById("writing-book")!).render(
   <FlipBook pages={pages} label="In Other Words" />
-  <details className="reading-view"><summary>Read in larger type</summary>
-    {poetry.map(({title, body}) => <article key={title}><h2>{title}</h2><p>{body}</p></article>)}
-  </details>
-</>);
+);

@@ -1,5 +1,5 @@
 // Adapted from the useLayouts Scroll Stack Deck registry component.
-import { useRef, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { motion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import developmentArt from "../../../assets/img/selectedworkdesign/01_development.png";
 import designingArt from "../../../assets/img/selectedworkdesign/02_designing.png";
@@ -158,6 +158,64 @@ export default function ScrollStackDeck() {
   const track = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.15, restDelta: 0.0001 });
+  useEffect(() => {
+    const deck = track.current;
+    if (!deck) return;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let arrived = false;
+    let heldGestures = 0;
+    let lastWheel = -Infinity;
+    let touchY = 0;
+    let firstTouchMove = true;
+
+    function handleForward(event: Event, delta: number, newGesture: boolean) {
+      if (reduced.matches || !event.cancelable) return;
+      const bounds = deck!.getBoundingClientRect();
+      const remaining = bounds.bottom - deck!.firstElementChild!.getBoundingClientRect().height;
+      if (delta < 0 || remaining > 2) {
+        arrived = false;
+        heldGestures = 0;
+      }
+      if (delta <= 0 || bounds.top > 0 || remaining < -2) return;
+      if (!arrived) {
+        if (delta < remaining - 1) return;
+        window.scrollBy({ top: remaining, behavior: "instant" });
+        arrived = true;
+        if (remaining <= 1 && newGesture) heldGestures = 1;
+      } else if (newGesture) {
+        heldGestures++;
+      }
+      if (heldGestures <= 2) event.preventDefault();
+    }
+    function wheel(event: WheelEvent) {
+      if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      const now = performance.now();
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
+      handleForward(event, event.deltaY * unit, now - lastWheel > 160);
+      lastWheel = now;
+    }
+    function touchStart(event: TouchEvent) {
+      touchY = event.touches[0].clientY;
+      firstTouchMove = true;
+    }
+    function touchMove(event: TouchEvent) {
+      if (event.touches.length !== 1) return;
+      const y = event.touches[0].clientY;
+      const delta = touchY - y;
+      if (!delta) return;
+      handleForward(event, delta, firstTouchMove);
+      firstTouchMove = false;
+      touchY = y;
+    }
+    window.addEventListener("wheel", wheel, { passive: false });
+    deck.addEventListener("touchstart", touchStart, { passive: true });
+    deck.addEventListener("touchmove", touchMove, { passive: false });
+    return () => {
+      window.removeEventListener("wheel", wheel);
+      deck.removeEventListener("touchstart", touchStart);
+      deck.removeEventListener("touchmove", touchMove);
+    };
+  }, []);
   return (
     <div className="work-deck-track" ref={track} style={{ "--card-count": projects.length } as CSSProperties}>
       <div className="work-deck-stage">
