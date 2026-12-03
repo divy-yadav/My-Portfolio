@@ -53,7 +53,7 @@ function CreatorPage() {
     <ReelWall {...entrance} pageRef={page}/>
     <div className="creator-bottom">
       <h1>Content Creation.</h1>
-      <dl className="creator-stats">
+      <dl className="creator-stats" title="Portfolio snapshot · December 2026">
         {stats.map(({ label, value, suffix }, i) =>
           <div key={label} style={{ "--order": i }}>
             <dt>{label}</dt>
@@ -63,6 +63,7 @@ function CreatorPage() {
             </dd>
           </div>)}
       </dl>
+      <small className="stats-date">Portfolio snapshot · Dec 2026</small>
     </div>
     {!entrance.done && <Loader percent={entrance.percent} formation={entrance.formation} skip={entrance.skip}/>}
   </main>;

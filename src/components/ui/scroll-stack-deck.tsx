@@ -5,7 +5,7 @@ import developmentArt from "../../../assets/img/selectedworkdesign/01_developmen
 import designingArt from "../../../assets/img/selectedworkdesign/02_designing.png";
 import contentArt from "../../../assets/img/selectedworkdesign/03_content_creation.png";
 import writingArt from "../../../assets/img/selectedworkdesign/04_writing.png";
-import ventureArt from "../../../assets/img/selectedworkdesign/05_entrepreneurship.png";
+import fifthFolderArt from "../../../assets/img/selectedworkdesign/05_entrepreneurship.png";
 import "./scroll-stack-deck.css";
 
 // Coordinates and type sizes are in the original 929 × 407 card frame.
@@ -35,10 +35,10 @@ const projects = [
     size: 127.43, x: 31, lines: [["WRITING.", 257, 0]],
   },
   {
-    title: "Entrepreneurship", tab: "VENTURE", color: "#E52B32", image: ventureArt,
-    theme: "IMAGINE / BUILD / EVOLVE", subjects: "STARTUPS / PRODUCTS / BUSINESS / INNOVATION",
-    tagline: "FROM WHAT IF TO WHAT IS.", taglineX: 28,
-    size: 106.23, x: 25, lines: [["ENTREPRE", 194, 0], ["NEURSHIP.", 298, -1.56]],
+    title: "Video Editing", tab: "EDITING", color: "#E52B32", image: fifthFolderArt,
+    theme: "CUT / SEQUENCE / REFINE", subjects: "FILM / REELS / SOUND / COLOUR",
+    tagline: "FINDING THE RHYTHM IN THE CUT.", taglineX: 28,
+    size: 106.23, x: 25, lines: [["VIDEO", 194, 0], ["EDITING.", 298, -1.56]],
   },
 ] as const;
 
@@ -135,6 +135,9 @@ function AnimatedCard({ index, progress }: { index: number; progress: MotionValu
           <text x="896" y="390" textAnchor="end">EXPLORE COLLECTION ↗</text>
         </g>
       </svg>
+      {project.title === "Development" && (
+        <a className="work-folder-link" href="./development.html" aria-label="Explore the Development collection" />
+      )}
       {project.title === "Designing" && (
         <a className="work-folder-link" href="./designing.html" aria-label="Explore the Designing collection" />
       )}
@@ -143,6 +146,9 @@ function AnimatedCard({ index, progress }: { index: number; progress: MotionValu
       )}
       {project.title === "Writing" && (
         <a className="work-folder-link" href="./writing.html" aria-label="Explore the Writing collection" />
+      )}
+      {project.title === "Video Editing" && (
+        <a className="work-folder-link" href="./video-editing.html" aria-label="Explore the Video Editing collection" />
       )}
     </motion.article>
   );

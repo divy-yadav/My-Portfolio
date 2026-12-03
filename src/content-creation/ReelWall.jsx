@@ -118,7 +118,9 @@ export function ReelWall({ formation, expansion, done, report, pageRef }) {
       const { x, y } = state.point;
       state.hover = document.elementFromPoint(x, y)?.closest(".reel-card") ?? null;
     }
-    playHint.current.toggleAttribute("data-visible", Boolean(done && state.point && !state.drag && state.hover?.dataset.media === "video"));
+    const hint = state.hover?.dataset.media === "photo" ? "View on Instagram ↗" : "Watch on Instagram ↗";
+    if (playHint.current.textContent !== hint) playHint.current.textContent = hint;
+    playHint.current.toggleAttribute("data-visible", Boolean(done && state.point && !state.drag && state.hover));
     for (const slot of slots) {
       const card = cards.current[slot];
       if (!card) continue;
@@ -166,7 +168,7 @@ export function ReelWall({ formation, expansion, done, report, pageRef }) {
       state.point = e.pointerType === "mouse" ? { x: e.clientX, y: e.clientY } : null;
       if (state.point) {
         const rect = e.currentTarget.getBoundingClientRect();
-        const x = Math.max(4, Math.min(e.clientX - rect.left + 12, rect.width - 48));
+        const x = Math.max(4, Math.min(e.clientX - rect.left + 12, rect.width - playHint.current.offsetWidth - 4));
         const y = Math.max(4, Math.min(e.clientY - rect.top + 14, rect.height - 26));
         style(playHint.current, "transform", `translate3d(${x}px,${y}px,0)`);
       }
@@ -195,7 +197,7 @@ export function ReelWall({ formation, expansion, done, report, pageRef }) {
           onError={e => report(e.currentTarget.getAttribute("src"), false)}/>
       </a>)}
     </div></div></div>
-    <span ref={playHint} className="reel-play-hint" aria-hidden="true">Play</span>
+    <span ref={playHint} className="reel-play-hint" aria-hidden="true">Watch on Instagram ↗</span>
     {done && !reduced && <button className="wall-pause" type="button" onClick={() => setPaused(!paused)}
       aria-label={paused ? "Resume reel wall" : "Pause reel wall"}>{paused ? "▶" : "Ⅱ"}</button>}
   </section>;

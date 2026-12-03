@@ -54,7 +54,11 @@ function initialize() {
   function draw(now) {
     const step = Math.min(1.5, Math.max(.1, (now - previousTime) / (1000 / 60)));
     previousTime = now;
+    // The backing bitmap is measured in device pixels, even when Chrome is zoomed out.
+    ctx.save();
+    ctx.resetTransform();
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.restore();
     let moving = false;
     if (ripple && now - ripple.time > 900) ripple = null;
     for (const dot of dots) {

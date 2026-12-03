@@ -76,3 +76,4 @@ h1 { margin: 0; font-size: calc(78 * var(--u)); font-weight: 900; line-height: 1
   .creator-stats dt { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .digits b { transition: none; } }
+.creator-bottom{position:relative;padding-bottom:24px}.stats-date{position:absolute;right:0;bottom:3px;font:500 10px/1.2 Arial,sans-serif}

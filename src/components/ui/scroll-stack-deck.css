@@ -27,9 +27,18 @@ body:has(.work-deck-track) { overflow-x: clip; }
 }
 .work-deck-cards {
   position: relative;
+  --base-shift: min(4%, 60px, calc(49% - min(47%, 550px, 73svh)));
+  left: var(--base-shift);
   width: min(94%, 1100px, 146svh);
   aspect-ratio: 929 / 407;
   margin-top: min(18svh, 150px);
+}
+@media (min-width: 1024px) {
+  .work-deck-cards {
+    --deck-shift: calc(var(--base-shift) + 120px);
+    left: var(--deck-shift);
+    width: min(calc(98% - 2 * var(--deck-shift)), 1100px, 146svh);
+  }
 }
 .work-folder {
   position: absolute;
@@ -40,9 +49,9 @@ body:has(.work-deck-track) { overflow-x: clip; }
   display: block;
   width: 100%;
   height: auto;
-  fill: #f1e5d0;
+  fill: #FFFFFF;
 }
-.work-folder-rules { fill: none; stroke: #f1e5d0; stroke-width: 1; }
+.work-folder-rules { fill: none; stroke: #FFFFFF; stroke-width: 1; }
 .work-folder-heading {
   font-family: "Work Satoshi", Satoshi, Arial, sans-serif;
   font-weight: 900;
@@ -56,7 +65,7 @@ body:has(.work-deck-track) { overflow-x: clip; }
 .work-folder-tagline { font-style: italic; }
 .work-folder-footer { font-size: 10.12px; }
 @media (prefers-reduced-motion: reduce) {
-  .work-deck-track { background: #f1e5d0; }
+  .work-deck-track { background: #FFFFFF; }
   .work-deck-track, .work-deck-stage, .work-deck-cards { height: auto; }
   .work-deck-stage { position: relative; }
   .work-deck-cards { display: grid; aspect-ratio: auto; gap: 24px; margin: 24px 0; }

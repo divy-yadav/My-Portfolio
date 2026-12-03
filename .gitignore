@@ -6,3 +6,4 @@ dist/
 Thumbs.db
 .impeccable/
 assets/fonts/tempting-font/
+/public/generated/

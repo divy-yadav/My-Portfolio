@@ -468,3 +468,4 @@
     font-size: 10px;
   }
 }
+.contact-email{display:block;font:600 13px/1.4 Inter,Arial,sans-serif;text-decoration:underline;overflow-wrap:anywhere}

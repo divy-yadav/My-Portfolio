@@ -75,6 +75,9 @@ body { margin: 0; background: #a60721; color: white; }
 .thought-page { font-size: 7.5cqw; line-height: 1.3; }
 .thought-page p { margin: 0; }
 .thought-page p + p { margin-top: .7em; }
+.poem-page { height: 100%; padding: 6.5% 7.5%; overflow-y: auto; scrollbar-width: thin; font-family: Georgia, serif; }
+.poem-page h2 { margin: 0 0 .65em; font-size: 6cqw; font-weight: 700; line-height: 1.08; text-wrap: balance; }
+.poem-page p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 3.25cqw; line-height: 1.24; }
 .back-cover { background: #201d18; color: #f8f4ec; font-size: 9cqw; }
 .book-controls { display: flex; justify-content: center; align-items: center; margin-top: clamp(8px, 4svh, 44px); }
 .book-controls button { min-height: 44px; min-width: 44px; padding: 7px 10px; background: #a60721; border: 0; cursor: pointer; }
@@ -86,7 +89,20 @@ body { margin: 0; background: #a60721; color: white; }
 @media (max-width: 680px) {
   .writing-header { padding: 0 14px; font-size: 11px; }
   .writing-back { top: 28px; padding: 8px 10px 12px; }
+  .single-page-book .book-stage { display: grid; place-items: center; aspect-ratio: auto; }
+  .mobile-leaf { position: relative; width: min(89vw, 55svh); aspect-ratio: 3/4; container-type: inline-size;
+    background: #f8f4ec; color: #292522; border-radius: 1px 4px 4px 1px; overflow: hidden;
+    box-shadow: 2px 2px 0 #dccfb9, 3px 4px 1px #594035, 3px 9px 18px #4205124a; cursor: pointer; }
+  .mobile-leaf.closed { width: 50%; }
+  .writing:has(.mobile-leaf:not(.closed)) { --book-top: max(72px, calc(47svh - min(89vw, 55svh) * 2 / 3)); }
+  .mobile-leaf:not(.closed) { animation: page-turn .28s ease-out; transform-origin: left; }
 }
+@keyframes page-turn { from { transform: rotateY(-12deg); } }
 @media (prefers-reduced-motion: reduce) {
   .book-spine, .book-leaf { transition: none; }
+  .mobile-leaf:not(.closed) { animation: none; }
 }
+.reading-view{width:min(90vw,42rem);text-align:center;margin:1rem auto 2rem;font:600 14px Inter,Arial,sans-serif}
+.reading-view summary{cursor:pointer;text-decoration:underline;padding:.7em}
+.reading-view article{text-align:left;padding:1.5rem;background:#f8f4ec;color:#292522;font:18px/1.55 Georgia,serif}
+.reading-view article p{white-space:pre-wrap}

@@ -1,11 +1,25 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <link rel="icon" type="image/png" href="./assets/img/favicon.png">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#a60721">
-  <meta name="description" content="Divy Yadav — professionally curious.">
+  <meta name="description" content="Explore Divy Yadav’s development projects, design archive, films and poetry.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Divy Yadav">
+  <meta property="og:description" content="Explore Divy Yadav’s development projects, design archive, films and poetry.">
+  <meta property="og:image" content="/generated/share/index.webp">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Divy Yadav</title>
+  <script>
+    const navigationType = performance.getEntriesByType("navigation")[0]?.type;
+    const internalReturn = navigationType === "navigate" && document.referrer &&
+      new URL(document.referrer).origin === location.origin;
+    if (location.hash || navigationType === "back_forward" || internalReturn) {
+      document.documentElement.classList.add("skip-home-intro");
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://api.fontshare.com">
@@ -37,7 +51,13 @@
     .signature-flight .signature-draw,.logo .signature-draw{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
     .signature-flight .signature-draw{stroke:#fff}
     .logo{width:145px;display:block;line-height:0;white-space:nowrap}
-    .portfolio-shell{visibility:hidden;opacity:0}
+    .portfolio-shell{visibility:visible;opacity:1}
+    .static-hero .helix{height:100svh}
+    .static-hero .nav,.static-hero .foot{opacity:1}
+    html:not(.intro-active) .signature-loader{display:none}
+    .skip-home-intro .signature-loader{display:none}
+    .skip-home-intro .portfolio-shell{visibility:visible;opacity:1}
+    .skip-home-intro .nav,.skip-home-intro .foot{opacity:1}
     .helix{position:relative;z-index:3;width:100%;height:var(--helix-length,600vh);overflow:visible;background:transparent}
     .stage{position:relative;width:100%;height:var(--stage-h);overflow:hidden;background:transparent}
     .view{position:absolute;inset:0;width:100%;height:100vh;z-index:2;pointer-events:none;overflow:hidden;background:var(--red)}
@@ -85,7 +105,7 @@
     .about-copy p{margin:0 0 calc(22 * var(--about-u))}
     .about-copy .about-ps{margin-top:calc(26 * var(--about-u));font-style:italic;font-weight:500}
     .about-word{display:inline-block;opacity:1}
-    .mind-of-many{position:relative;z-index:5;width:100%;height:100svh;min-height:620px;overflow:hidden;isolation:isolate;background:#f1e5d0;color:#a60721}
+    .mind-of-many{position:relative;z-index:5;width:100%;height:100svh;min-height:620px;overflow:hidden;isolation:isolate;background:#FFFFFF;color:#a60721}
     .mom-shell{height:100%;min-height:inherit;padding:20px;display:flex;flex-direction:column}
     .mom-header{height:80px;flex:0 0 80px;display:flex;justify-content:space-between;align-items:flex-start;padding-top:6px;margin-right:14px;border-bottom:1px solid #a60721}
     .mom-kicker,.mom-current,.mom-footer{margin:0;font:600 clamp(10px,.98vw,14.12px)/1 Inter,Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase}
@@ -119,7 +139,7 @@
       --work-unit: min(calc(100vw / 1440), calc(100svh / 825));
       position: relative;
       min-height: 100svh;
-      background: #f1e5d0;
+      background: #FFFFFF;
       color: #a60721;
       font: 600 clamp(10px, calc(14.12 * var(--work-unit)), 20px)/1.2 Inter, Arial, sans-serif;
       letter-spacing: .36em;
@@ -269,7 +289,7 @@
           <button class="mom-row" type="button" data-role="DESIGNER" aria-pressed="false" aria-label="02 The Designer"><span class="mom-number" aria-hidden="true">02</span><span class="mom-name">THE DESIGNER</span></button>
           <button class="mom-row" type="button" data-role="WRITER" aria-pressed="false" aria-label="03 The Writer"><span class="mom-number" aria-hidden="true">03</span><span class="mom-name">THE WRITER</span></button>
           <button class="mom-row" type="button" data-role="EXPLORER" aria-pressed="false" aria-label="04 The Explorer"><span class="mom-number" aria-hidden="true">04</span><span class="mom-name">THE EXPLORER</span></button>
-          <button class="mom-row" type="button" data-role="ENTREPRENEUR" aria-pressed="false" aria-label="05 The Entrepreneur"><span class="mom-number" aria-hidden="true">05</span><span class="mom-name">THE ENTREPRENEUR</span></button>
+          <button class="mom-row" type="button" data-role="VIDEO EDITOR" aria-pressed="false" aria-label="05 The Video Editor"><span class="mom-number" aria-hidden="true">05</span><span class="mom-name">THE VIDEO EDITOR</span></button>
           <button class="mom-row" type="button" data-role="CREATOR" aria-pressed="false" aria-label="06 The Creator"><span class="mom-number" aria-hidden="true">06</span><span class="mom-name">THE CREATOR</span></button>
         </div>
         <footer class="mom-footer"><p>DIFFERENT DISCIPLINES. ONE CURIOSITY.</p><p class="mom-count" aria-live="polite">01/06</p></footer>
@@ -365,7 +385,8 @@
             <label for="contact-message">YOUR MESSAGE</label>
             <textarea id="contact-message" name="message" rows="1" required></textarea>
           </div>
-          <button type="submit">SEND MESSAGE<span aria-hidden="true">↗</span></button>
+          <button type="submit">OPEN EMAIL DRAFT<span aria-hidden="true">↗</span></button>
+          <a class="contact-email" href="mailto:work.divyadav@gmail.com">work.divyadav@gmail.com</a>
           <p class="contact-status" role="status" hidden></p>
         </form>
       </div>
@@ -414,30 +435,32 @@
   </footer>
   <script type="module" src="./src/contact-form.js"></script>
   <script type="module" src="./src/footer-halftone.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script type="module">
     import React from "react";
+    import {gsap} from "gsap";
+    import {ScrollTrigger} from "gsap/ScrollTrigger";
     import { createRoot } from "react-dom/client";
     import HoverImageList from "./src/components/ui/smoothui/hover-image-list/index.tsx";
     import MindObjects from "./src/components/inside-my-mind/MindObjects.jsx";
     import ScrollStackDeck from "./src/components/ui/scroll-stack-deck.tsx";
+    import videoEditorCover from "./assets/reels/DZZNvzZMnDx.webp";
     import * as THREE from "three";
     import opentype from "opentype.js";
 
     const PROJECTS = [
-      {src:"assets/img/spiral/1.png", title:"", alt:"Project image 1"},
-      {src:"assets/img/spiral/2.png", title:"", alt:"Project image 2"},
-      {src:"assets/img/spiral/3.png", title:"", alt:"Project image 3"},
-      {src:"assets/img/spiral/4.png", title:"", alt:"Project image 4"},
-      {src:"assets/img/spiral/5.png", title:"", alt:"Project image 5"},
-      {src:"assets/img/spiral/6.png", title:"", alt:"Project image 6"},
-      {src:"assets/img/spiral/7.png", title:"", alt:"Project image 7"},
-      {src:"assets/img/spiral/8.png", title:"", alt:"Project image 8"},
-      {src:"assets/img/spiral/9.png", title:"", alt:"Project image 9"},
-      {src:"assets/img/spiral/10.png", title:"", alt:"Project image 10"},
-      {src:"assets/img/spiral/11.png", title:"", alt:"Project image 11"},
-      {src:"assets/img/spiral/12.png", title:"", alt:"Project image 12"}
+      {src:new URL("./assets/img/spiral/Nike Air Max.png",import.meta.url).href, title:"", alt:"Project image 1"},
+      {src:new URL("./assets/img/spiral/Dual Sense.png",import.meta.url).href, title:"", alt:"Project image 2"},
+      {src:new URL("./assets/img/spiral/Landing Page.png",import.meta.url).href, title:"", alt:"Project image 3"},
+      {src:new URL("./assets/img/spiral/Cyberpunk.png",import.meta.url).href, title:"", alt:"Project image 4"},
+      {src:new URL("./assets/img/spiral/5.png",import.meta.url).href, title:"", alt:"Project image 5"},
+      {src:new URL("./assets/img/spiral/6.png",import.meta.url).href, title:"", alt:"Project image 6"},
+      {src:new URL("./assets/img/spiral/7.png",import.meta.url).href, title:"", alt:"Project image 7"},
+      {src:new URL("./assets/img/spiral/8.png",import.meta.url).href, title:"", alt:"Project image 8"},
+      {src:new URL("./assets/img/spiral/9.png",import.meta.url).href, title:"", alt:"Project image 9"},
+      {src:new URL("./assets/img/spiral/10.png",import.meta.url).href, title:"", alt:"Project image 10"},
+      {src:new URL("./assets/img/spiral/11.png",import.meta.url).href, title:"", alt:"Project image 11"},
+      {src:new URL("./assets/img/spiral/12.png",import.meta.url).href, title:"", alt:"Project image 12"}
     ];
     const RED = "#a60721";
     // The helix finishes at two-thirds; the last screen is the scroll-led About handoff.
@@ -456,12 +479,13 @@
     const canvas = document.querySelector("canvas.gl");
     const clamp = (min, max, x) => Math.max(min, Math.min(max, x));
 
+    const skipHomeIntro=document.documentElement.classList.contains("skip-home-intro");
     async function playSignatureIntro(){
       const loader=document.querySelector("#signature-loader");
       const flight=document.querySelector("#signature-flight");
       const svg=document.querySelector("#signature-svg");
       const logo=document.querySelector("#nav-signature");
-      const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduced=skipHomeIntro || matchMedia("(prefers-reduced-motion: reduce)").matches;
       let font;
       for(const path of ["/LastoriaBoldRegular.otf","assets/fonts/LastoriaBoldRegular.otf"]){
         try{font=await opentype.load(path);break}catch{}
@@ -513,7 +537,47 @@
       gsap.to(".portfolio-shell",{autoAlpha:1,duration:.35,ease:"power1.out"});
     }
 
-    const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true, powerPreference:"high-performance"});
+    function initMindInterestList(){
+      const section=document.querySelector(".mind-of-many");
+      const list=section?.querySelector(".mom-rows");
+      if(!section||!list)return;
+      const label=section.querySelector(".mom-current");
+      const count=section.querySelector(".mom-count");
+      const artwork=[
+        {id:"DEVELOPER",title:"THE DEVELOPER",alt:"Developer portfolio work",image:new URL("./assets/img/hover/developer.jpg",import.meta.url).href},
+        {id:"DESIGNER",title:"THE DESIGNER",alt:"Design portfolio work",image:new URL("./assets/img/hover/designer.png",import.meta.url).href},
+        {id:"WRITER",title:"THE WRITER",alt:"Writing and poetry work",image:new URL("./assets/img/hover/writer.webp",import.meta.url).href},
+        {id:"EXPLORER",title:"THE EXPLORER",alt:"Travel and exploration photography",image:new URL("./assets/img/hover/explorer.jpeg",import.meta.url).href},
+        {id:"VIDEO EDITOR",title:"THE VIDEO EDITOR",alt:"Cover of a Becoming Divy reel",image:videoEditorCover},
+        {id:"CREATOR",title:"THE CREATOR",alt:"Creative project work",image:new URL("./assets/img/hover/creator.png",import.meta.url).href}
+      ];
+      list.replaceChildren();
+      createRoot(list).render(React.createElement(HoverImageList,{
+        items:artwork,
+        imageSize:Math.min(320,Math.max(220,Math.round(innerWidth*.22))),
+        onActiveChange:(item,index)=>{
+          label.textContent=`[${item.id}]`;
+          count.textContent=`${String(index+1).padStart(2,"0")}/06`;
+        },
+        onSelect:(item,index)=>{
+          label.textContent=`[${item.id}]`;
+          count.textContent=`${String(index+1).padStart(2,"0")}/06`;
+        }
+      }));
+    }
+
+    initMindInterestList();
+    createRoot(document.getElementById("mental-objects")).render(React.createElement(MindObjects));
+    createRoot(document.getElementById("selected-work-deck")).render(React.createElement(ScrollStackDeck));
+
+    function startHero(){
+    let renderer;
+    try { renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance"}); }
+    catch {
+      document.documentElement.classList.add("static-hero");
+      void playSignatureIntro();
+      return;
+    }
     renderer.setClearAlpha(0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -794,41 +858,8 @@
       return tl;
     }
 
-    function initMindInterestList(){
-      const section=document.querySelector(".mind-of-many");
-      const list=section?.querySelector(".mom-rows");
-      if(!section||!list)return;
-      const label=section.querySelector(".mom-current");
-      const count=section.querySelector(".mom-count");
-      const artwork=[
-        {id:"DEVELOPER",title:"THE DEVELOPER",alt:"Developer portfolio work",image:"assets/img/hover/developer.jpg"},
-        {id:"DESIGNER",title:"THE DESIGNER",alt:"Design portfolio work",image:"assets/img/hover/designer.png"},
-        {id:"WRITER",title:"THE WRITER",alt:"Writing and poetry work",image:"assets/img/hover/writer.webp"},
-        {id:"EXPLORER",title:"THE EXPLORER",alt:"Travel and exploration photography",image:"assets/img/hover/explorer.jpeg"},
-        {id:"ENTREPRENEUR",title:"THE ENTREPRENEUR",alt:"Entrepreneurship project work",image:"assets/img/hover/entrepreneur.jpeg"},
-        {id:"CREATOR",title:"THE CREATOR",alt:"Creative project work",image:"assets/img/hover/creator.png"}
-      ];
-      list.replaceChildren();
-      createRoot(list).render(React.createElement(HoverImageList,{
-        items:artwork,
-        imageSize:Math.min(320,Math.max(220,Math.round(innerWidth*.22))),
-        onActiveChange:(item,index)=>{
-          label.textContent=`[${item.id}]`;
-          count.textContent=`${String(index+1).padStart(2,"0")}/06`;
-        },
-        onSelect:(item,index)=>{
-          label.textContent=`[${item.id}]`;
-          count.textContent=`${String(index+1).padStart(2,"0")}/06`;
-        }
-      }));
-    }
-
-    initMindInterestList();
-    createRoot(document.getElementById("mental-objects")).render(React.createElement(MindObjects));
-    createRoot(document.getElementById("selected-work-deck")).render(React.createElement(ScrollStackDeck));
-
     function createTriggers(){
-      if(!window.gsap||!window.ScrollTrigger){console.error("GSAP / ScrollTrigger failed to load.");return}
+      
       gsap.registerPlugin(ScrollTrigger);
       const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
       if(reduced){
@@ -862,7 +893,7 @@
     }
 
     function intro(){
-      const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduced=skipHomeIntro || matchMedia("(prefers-reduced-motion: reduce)").matches;
       const chars=[...document.querySelectorAll(".letters")];
       chars.forEach((word)=>{
         const label=word.textContent;
@@ -899,13 +930,16 @@
     });
     gsap.ticker.lagSmoothing(500,33);
 
-    const imagesReady=new Promise(resolve=>{const image=new Image();image.onload=resolve;image.onerror=resolve;image.src="assets/img/portrait.JPG"});
+    const imagesReady=new Promise(resolve=>{const image=new Image();image.onload=resolve;image.onerror=resolve;image.src=document.querySelector(".hero-portrait").currentSrc || document.querySelector(".hero-portrait").src});
     Promise.all([document.fonts.ready,imagesReady]).then(async()=>{
       layout();createTriggers();ScrollTrigger?.refresh?.();
       await playSignatureIntro();
       intro();
-      window.addEventListener("resize",()=>{layout();if(window.ScrollTrigger)ScrollTrigger.refresh()},{passive:true});
+      window.addEventListener("resize",()=>{layout();ScrollTrigger.refresh()},{passive:true});
     });
+    }
+    document.documentElement.classList.add("intro-active");
+    startHero();
   </script>
 </body>
 </html>

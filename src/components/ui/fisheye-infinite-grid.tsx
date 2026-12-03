@@ -30,8 +30,6 @@ export interface FisheyeInfiniteGridProps extends Omit<
   tileWidth?: number;
   /** Height of each tile in CSS pixels. */
   tileHeight?: number;
-  /** Expand the cells on wide fields to show roughly this many across. */
-  visibleColumns?: number;
   /** Space between tiles in CSS pixels. */
   gap?: number;
   /** Strength of the lens warp. Set to 0 for a flat grid. */
@@ -67,12 +65,19 @@ const FRAGMENT_SHADER = `
   uniform sampler2D u_texture;
   uniform vec2 u_resolution;
   uniform vec2 u_atlas_size;
+  uniform vec2 u_atlas_grid;
+  uniform float u_row_stride;
+  uniform float u_item_count;
   uniform vec2 u_offset;
   uniform float u_curvature;
   varying vec2 v_uv;
 
   vec4 sampleField(vec2 world) {
-    vec2 uv = fract(world / u_atlas_size);
+    vec2 tile = world * u_atlas_grid / u_atlas_size;
+    vec2 cell = floor(tile);
+    float index = mod(cell.y * u_row_stride + cell.x, u_item_count);
+    vec2 slot = vec2(mod(index, u_atlas_grid.x), floor(index / u_atlas_grid.x));
+    vec2 uv = (slot + fract(tile)) / u_atlas_grid;
     return texture2D(u_texture, vec2(uv.x, 1.0 - uv.y));
   }
 
@@ -152,41 +157,11 @@ function createProgram(gl: WebGLRenderingContext) {
   return program;
 }
 
-function drawCoverImage(
-  context: CanvasRenderingContext2D,
-  image: HTMLImageElement,
-  x: number,
-  y: number,
-  width: number,
-  height: number,
-) {
-  const scale = Math.max(
-    width / image.naturalWidth,
-    height / image.naturalHeight,
-  );
-  const sourceWidth = width / scale;
-  const sourceHeight = height / scale;
-  const sourceX = (image.naturalWidth - sourceWidth) / 2;
-  const sourceY = (image.naturalHeight - sourceHeight) / 2;
-  context.drawImage(
-    image,
-    sourceX,
-    sourceY,
-    sourceWidth,
-    sourceHeight,
-    x,
-    y,
-    width,
-    height,
-  );
-}
-
 export function FisheyeInfiniteGrid({
   items: resolvedItems,
   onItemOpen,
   tileWidth = 238,
   tileHeight = 272,
-  visibleColumns,
   gap = 0,
   lensStrength = 0.24,
   theme = "system",
@@ -284,6 +259,9 @@ export function FisheyeInfiniteGrid({
 
     const resolutionLocation = gl.getUniformLocation(program, "u_resolution");
     const atlasSizeLocation = gl.getUniformLocation(program, "u_atlas_size");
+    const atlasGridLocation = gl.getUniformLocation(program, "u_atlas_grid");
+    const strideLocation = gl.getUniformLocation(program, "u_row_stride");
+    const countLocation = gl.getUniformLocation(program, "u_item_count");
     const offsetLocation = gl.getUniformLocation(program, "u_offset");
     const curvatureLocation = gl.getUniformLocation(program, "u_curvature");
     const textureLocation = gl.getUniformLocation(program, "u_texture");
@@ -309,16 +287,13 @@ export function FisheyeInfiniteGrid({
     if (!atlasContext) return;
     atlasContext.scale(atlas.width / atlasWidth, atlas.height / atlasHeight);
 
-    const loadedImages: Array<HTMLImageElement | null> = Array.from(
-      { length: resolvedItems.length },
-      () => null,
-    );
     let disposed = false;
     let animationFrame = 0;
     let previousFrame = performance.now();
     let viewWidth = 1;
     let viewHeight = 1;
-    let fieldScale = 1;
+    let atlasDirty = true;
+    let rowStride = 1;
 
     const uploadAtlas = () => {
       gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -342,44 +317,43 @@ export function FisheyeInfiniteGrid({
     const tileColor = (name: string, fallback: string) =>
       styles.getPropertyValue("--fisheye-" + name).trim() || fallback;
     const paper = tileColor("paper", light ? "#ffffff" : "#080808");
-    const panel = tileColor("panel", light ? "#f4f4f2" : "#141414");
     const rule = tileColor("rule", light ? "#dededb" : "#323232");
     const label = tileColor("label", light ? "#343432" : "#b4b3af");
 
-    const drawAtlas = () => {
-      atlasContext.fillStyle = paper;
-      atlasContext.fillRect(0, 0, atlasWidth, atlasHeight);
-      atlasContext.textBaseline = "middle";
-      atlasContext.font = '600 11px "Courier New", monospace';
+    atlasContext.fillStyle = paper;
+    atlasContext.fillRect(0, 0, atlasWidth, atlasHeight);
+    atlasContext.textBaseline = "middle";
+    atlasContext.font = '600 11px "Courier New", monospace';
+
+    function drawTile(index: number, image?: HTMLImageElement) {
+      const ctx = atlasContext!;
+      const item = resolvedItems[index];
+      const x = (index % atlasColumns) * cellWidth;
+      const y = Math.floor(index / atlasColumns) * cellHeight;
       const inset = Math.round(safeTileWidth * 0.07);
-      const imageWidth = safeTileWidth - inset * 2;
-      const imageHeight = safeTileHeight - inset - 50;
-
-      for (let index = 0; index < atlasColumns * atlasRows; index += 1) {
-        const item = resolvedItems[index % resolvedItems.length]!;
-        const image = loadedImages[index % resolvedItems.length];
-        const column = index % atlasColumns;
-        const row = Math.floor(index / atlasColumns);
-        const x = column * cellWidth;
-        const y = row * cellHeight;
-        atlasContext.fillStyle = rule;
-        atlasContext.fillRect(x, y, cellWidth, 1);
-        atlasContext.fillRect(x, y, 1, cellHeight);
-        atlasContext.fillStyle = panel;
-        atlasContext.fillRect(x + inset, y + inset, imageWidth, imageHeight);
-        if (image?.naturalWidth) {
-          drawCoverImage(atlasContext, image, x + inset, y + inset, imageWidth, imageHeight);
-        }
-        const baseline = y + safeTileHeight - 25;
-        atlasContext.fillStyle = label;
-        atlasContext.textAlign = "left";
-        atlasContext.fillText((item.title ?? item.alt).toUpperCase(), x + inset, baseline, imageWidth - 32);
-        atlasContext.textAlign = "right";
-        atlasContext.fillText(item.meta ?? String(index % resolvedItems.length + 1).padStart(2, "0"), x + safeTileWidth - inset, baseline);
+      const maxWidth = safeTileWidth - 2 * inset;
+      const maxHeight = safeTileHeight - inset - 50;
+      ctx.fillStyle = paper;
+      ctx.fillRect(x, y, cellWidth, cellHeight);
+      ctx.fillStyle = rule;
+      ctx.fillRect(x, y, cellWidth, 1);
+      ctx.fillRect(x, y, 1, cellHeight);
+      let captionY = y + safeTileHeight - 25;
+      if (image) {
+        const scale = Math.min(maxWidth / image.naturalWidth, maxHeight / image.naturalHeight);
+        const width = image.naturalWidth * scale;
+        const height = image.naturalHeight * scale;
+        const top = y + inset + (maxHeight - height) / 2;
+        ctx.drawImage(image, x + (safeTileWidth - width) / 2, top, width, height);
+        captionY = top + height + 23;
       }
-
-      uploadAtlas();
-    };
+      ctx.fillStyle = label;
+      ctx.textAlign = "left";
+      ctx.fillText((item.title ?? item.alt).toUpperCase(), x + inset, captionY, maxWidth - 23);
+      ctx.textAlign = "right";
+      ctx.fillText(item.meta ?? String(index + 1).padStart(2, "0"), x + safeTileWidth - inset, captionY);
+      atlasDirty = true;
+    }
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const syncMotionPreference = () => {
@@ -409,9 +383,16 @@ export function FisheyeInfiniteGrid({
 
     const renderGrid = (time: number) => {
       const nudge = currentNudge(time);
+      if (atlasDirty) {
+        uploadAtlas();
+        atlasDirty = false;
+      }
       gl.useProgram(program);
       gl.uniform2f(resolutionLocation, viewWidth, viewHeight);
-      gl.uniform2f(atlasSizeLocation, atlasWidth * fieldScale, atlasHeight * fieldScale);
+      gl.uniform2f(atlasSizeLocation, atlasWidth, atlasHeight);
+      gl.uniform2f(atlasGridLocation, atlasColumns, atlasRows);
+      gl.uniform1f(strideLocation, rowStride);
+      gl.uniform1f(countLocation, resolvedItems.length);
       gl.uniform2f(
         offsetLocation,
         positionRef.current.x + nudge.x,
@@ -465,9 +446,7 @@ export function FisheyeInfiniteGrid({
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       viewWidth = Math.max(1, rect.width);
       viewHeight = Math.max(1, rect.height);
-      fieldScale = visibleColumns && visibleColumns > 0
-        ? Math.max(1, viewWidth / (cellWidth * visibleColumns))
-        : 1;
+      rowStride = Math.ceil(viewWidth / cellWidth) + 1;
       canvas.width = Math.max(1, Math.round(viewWidth * dpr));
       canvas.height = Math.max(1, Math.round(viewHeight * dpr));
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -478,23 +457,26 @@ export function FisheyeInfiniteGrid({
     resizeObserver.observe(root);
     resize();
 
-    resolvedItems.forEach((item, index) => {
-      const image = new Image();
-      image.crossOrigin = "anonymous";
-      image.onload = () => {
-        if (disposed) return;
-        loadedImages[index] = image;
-        drawAtlas();
-        requestRender();
-      };
-      image.onerror = () => {
-        if (disposed) return;
-        drawAtlas();
-        requestRender();
-      };
-      image.src = item.image;
-    });
-    drawAtlas();
+    resolvedItems.forEach((_, index) => drawTile(index));
+    // Draw straight into the atlas and release each full-resolution original after use.
+    let nextImage = 0;
+    async function loadTiles() {
+      while (!disposed && nextImage < resolvedItems.length) {
+        const index = nextImage++;
+        const image = new Image();
+        image.src = resolvedItems[index].image;
+        try {
+          await image.decode();
+          if (disposed) return;
+          drawTile(index, image);
+          requestRender();
+        } catch {
+          // The title and detail button remain available if an image fails to decode.
+        }
+      }
+    }
+    void loadTiles();
+    void loadTiles();
 
     const commitNudge = (time: number) => {
       const nudge = currentNudge(time);
@@ -542,11 +524,11 @@ export function FisheyeInfiniteGrid({
       const warp = 1 + clamp(lensStrength, 0, 2.5) * (0.34*radius + 0.12*radius*radius);
       const nudge = currentNudge(performance.now());
       const wrap = (v: number, size: number) => ((v % size) + size) % size;
-      const u = wrap(((x/warp + 1)*viewWidth/2 - positionRef.current.x - nudge.x) / fieldScale, atlasWidth);
-      const v = wrap(((y/warp + 1)*viewHeight/2 - positionRef.current.y - nudge.y) / fieldScale, atlasHeight);
-      if (u % cellWidth >= safeTileWidth || v % cellHeight >= safeTileHeight) return;
-      const index = Math.floor(v/cellHeight)*atlasColumns + Math.floor(u/cellWidth);
-      onItemOpen(index % resolvedItems.length);
+      const u = ((x/warp + 1)*viewWidth/2 - positionRef.current.x - nudge.x);
+      const v = ((y/warp + 1)*viewHeight/2 - positionRef.current.y - nudge.y);
+      if (wrap(u, cellWidth) >= safeTileWidth || wrap(v, cellHeight) >= safeTileHeight) return;
+      const index = Math.floor(v/cellHeight)*rowStride + Math.floor(u/cellWidth);
+      onItemOpen(wrap(index, resolvedItems.length));
     };
     let pressX = 0, pressY = 0, moved = false;
     const onPointerDown = (event: PointerEvent) => {
@@ -708,7 +690,6 @@ export function FisheyeInfiniteGrid({
     resolvedTheme,
     tileHeight,
     tileWidth,
-    visibleColumns,
     wheelSensitivity,
   ]);
 

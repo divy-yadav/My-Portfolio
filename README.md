@@ -33,3 +33,6 @@ The page loads Three.js and fonts from CDNs, so an internet connection is needed
 
 - The repository is private and currently has no license file.
 - Keep project image paths in `index.html` aligned with the files in `assets/img/spiral/` when updating the helix gallery.
+## Production hosting
+
+Use a Node host with outbound HTTPS access to Google Drive. Run `npm ci --include=dev` and `npm run build` during deployment, then `npm start`. Set `PORT` to the assigned port and `SITE_URL` to the public HTTPS origin for absolute social-preview URLs. The server serves the built pages and range streams for the editing TV. Build and development scripts generate gallery thumbnails and sharing images from the original artwork.
