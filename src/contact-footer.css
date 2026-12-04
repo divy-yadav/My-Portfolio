@@ -469,3 +469,6 @@
   }
 }
 .contact-email{display:block;font:600 13px/1.4 Inter,Arial,sans-serif;text-decoration:underline;overflow-wrap:anywhere}
+.footer-collections { margin: .25em 0; font: 600 13px/1.6 Inter, Arial, sans-serif; }
+.footer-collections summary { cursor: pointer; }
+.footer-collections a { display: block; width: fit-content; padding: .15em 0; }

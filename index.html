@@ -5,13 +5,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#a60721">
-  <meta name="description" content="Explore Divy Yadav’s development projects, design archive, films and poetry.">
+  <meta name="description" content="Meet Divy Yadav, a developer, designer, video editor, writer and creator. Explore his selected work, from software projects and design to films and poetry.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Divy Yadav">
-  <meta property="og:description" content="Explore Divy Yadav’s development projects, design archive, films and poetry.">
+  <meta property="og:title" content="Divy Yadav | Developer, Designer &amp; Video Editor">
+  <meta property="og:description" content="Meet Divy Yadav, a developer, designer, video editor, writer and creator. Explore his selected work, from software projects and design to films and poetry.">
   <meta property="og:image" content="/generated/share/index.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Divy Yadav</title>
+  <title>Divy Yadav | Developer, Designer &amp; Video Editor</title>
   <script>
     const navigationType = performance.getEntriesByType("navigation")[0]?.type;
     const internalReturn = navigationType === "navigate" && document.referrer &&
@@ -28,9 +28,6 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Italianno&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
-  <script type="importmap">
-    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","opentype.js":"https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.module.js"}}
-  </script>
   <link rel="stylesheet" href="./src/inside-my-mind.css">
   <link rel="stylesheet" href="./src/contact-footer.css">
   <style>
@@ -367,11 +364,11 @@
           <p class="contact-kicker">(02) / DROP ME A LINE.</p>
           <div class="contact-field">
             <label for="contact-name">YOUR NAME</label>
-            <input id="contact-name" name="name" autocomplete="name" required>
+            <input id="contact-name" name="name" autocomplete="name" maxlength="120" required>
           </div>
           <div class="contact-field">
             <label for="contact-email">YOUR EMAIL</label>
-            <input id="contact-email" name="email" type="email" autocomplete="email" required>
+            <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
           </div>
           <fieldset class="contact-interests">
             <legend>I’M INTERESTED IN</legend>
@@ -383,7 +380,7 @@
           </fieldset>
           <div class="contact-field">
             <label for="contact-message">YOUR MESSAGE</label>
-            <textarea id="contact-message" name="message" rows="1" required></textarea>
+            <textarea id="contact-message" name="message" rows="1" maxlength="1200" required></textarea>
           </div>
           <button type="submit">OPEN EMAIL DRAFT<span aria-hidden="true">↗</span></button>
           <a class="contact-email" href="mailto:work.divyadav@gmail.com">work.divyadav@gmail.com</a>
@@ -404,7 +401,17 @@
           <li><a href="#top">HOME</a></li>
           <li><a href="#about">ABOUT</a></li>
           <li><a href="#mind-of-many-interests">INTERESTS</a></li>
-          <li><a href="#selected-work">SELECTED WORK</a></li>
+          <li>
+            <a href="#selected-work">SELECTED WORK</a>
+            <details class="footer-collections">
+              <summary>Collections</summary>
+              <a href="./development.html">Development</a>
+              <a href="./designing.html">Designing</a>
+              <a href="./content-creation.html">Content Creation</a>
+              <a href="./writing.html">Writing</a>
+              <a href="./video-editing.html">Video Editing</a>
+            </details>
+          </li>
           <li><a href="#contact">CONTACT</a></li>
         </ul>
       </nav>
@@ -435,7 +442,6 @@
   </footer>
   <script type="module" src="./src/contact-form.js"></script>
   <script type="module" src="./src/footer-halftone.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script type="module">
     import React from "react";
     import {gsap} from "gsap";
@@ -898,7 +904,13 @@
       chars.forEach((word)=>{
         const label=word.textContent;
         word.setAttribute("aria-hidden","true");
-        word.innerHTML=[...label].map((char)=>`<span class="hero-ch" aria-hidden="true">${char===" "?"&nbsp;":char}</span>`).join("");
+        word.replaceChildren(...[...label].map((char)=>{
+          const span=document.createElement("span");
+          span.className="hero-ch";
+          span.setAttribute("aria-hidden","true");
+          span.textContent=char===" "?"\u00a0":char;
+          return span;
+        }));
       });
       if(reduced){gsap.set(".hero-ch,.hero-portrait,.nav,.foot",{clearProps:"all",opacity:1,y:0,filter:"none",clipPath:"inset(0)"});return}
       gsap.timeline({defaults:{ease:"power3.out"}})

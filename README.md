@@ -27,7 +27,7 @@ npm run preview
 - `components/` and `src/` — supporting UI components and project source.
 - `public/` — static files served from the site root.
 
-The page loads Three.js and fonts from CDNs, so an internet connection is needed for those external assets.
+Vite bundles Three.js and GSAP. External fonts and Google Drive videos still need internet access.
 
 ## Notes
 
@@ -35,4 +35,6 @@ The page loads Three.js and fonts from CDNs, so an internet connection is needed
 - Keep project image paths in `index.html` aligned with the files in `assets/img/spiral/` when updating the helix gallery.
 ## Production hosting
 
-Use a Node host with outbound HTTPS access to Google Drive. Run `npm ci --include=dev` and `npm run build` during deployment, then `npm start`. Set `PORT` to the assigned port and `SITE_URL` to the public HTTPS origin for absolute social-preview URLs. The server serves the built pages and range streams for the editing TV. Build and development scripts generate gallery thumbnails and sharing images from the original artwork.
+Use a Node host with outbound HTTPS access to Google Drive. Run `npm ci --include=dev` and `npm run build` during deployment, then `npm start`. Set `PORT` to the assigned port and `SITE_URL` to the public HTTPS origin for absolute social-preview URLs. Enable the TLS certificate and HTTP-to-HTTPS redirects at the host. If the app runs behind an HTTPS proxy, set `TRUST_PROXY` to the provider's trusted proxy IP addresses or CIDR ranges so Express can identify HTTPS and apply per-client rate limits. Restrict origin access to that proxy.
+
+The TV route allows 120 requests per client per minute in production and up to 24 simultaneous Drive requests per process. Configure a spending cap, bandwidth budget, or usage alerts in the hosting account if supported. The app has no API key requirement. Store any future server secrets in the host's environment and keep them out of `VITE_` variables, which are included in client bundles.

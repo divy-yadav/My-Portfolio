@@ -7,3 +7,9 @@ Thumbs.db
 .impeccable/
 assets/fonts/tempting-font/
 /public/generated/
+.env
+.env.*
+!.env.example
+.vercel
+.env*
+.vercel/
